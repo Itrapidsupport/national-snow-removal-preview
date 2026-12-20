@@ -9,7 +9,7 @@
   .statement { font-family: var(--font-display); font-weight: 600; font-size: clamp(2.4rem, 6.2vw, 6.6rem); line-height: 1; letter-spacing: -0.03em; margin-bottom: 0; }
 
   /* hero */
-  .hero-scrim { position: absolute; inset: 0; z-index: -10; background: linear-gradient(180deg, rgba(27,33,37,.62) 0%, rgba(27,33,37,.12) 28%, rgba(27,33,37,.5) 58%, rgba(27,33,37,.95) 100%); }
+  .hero-scrim { position: absolute; inset: 0; z-index: -10; background: linear-gradient(180deg, rgba(27,33,37,.72) 0%, rgba(27,33,37,.4) 26%, rgba(27,33,37,.62) 56%, rgba(27,33,37,.96) 100%); }
   @media (min-width: 768px) { .hero-scrim { background: linear-gradient(90deg, rgba(27,33,37,.84) 0%, rgba(27,33,37,.5) 46%, rgba(27,33,37,.08) 78%), linear-gradient(0deg, rgba(27,33,37,.88) 0%, rgba(27,33,37,0) 48%); } }
   .stormbar { border-top: 1px solid rgba(255,255,255,.16); background: rgba(19,24,27,.72); }
   .wx-dot { position: relative; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #58aede; flex: none; }
@@ -24,6 +24,7 @@
   .wx-row { display: grid; gap: 20px 32px; padding: 28px 0; border-bottom: 1px solid rgba(255,255,255,.16); grid-template-columns: 1fr; }
   @media (min-width: 768px) { .wx-row { grid-template-columns: minmax(0, 1.15fr) minmax(0, .8fr) minmax(0, 1.6fr); align-items: end; } }
   .wx-temp { font-family: var(--font-display); font-weight: 500; font-size: clamp(3rem, 5vw, 4.5rem); line-height: 1; letter-spacing: -0.03em; margin: 10px 0 10px; font-feature-settings: 'tnum'; }
+  .wx-unit { font-family: var(--font-sans); font-weight: 500; font-size: .42em; letter-spacing: 0; vertical-align: top; position: relative; top: .28em; margin-left: .12em; color: rgba(238,241,242,.75); }
   .wx-figs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0; }
   .wx-figs dt { font-size: 0.8125rem; font-weight: 600; color: rgba(238,241,242,.62); }
   .wx-figs dd { margin: 6px 0 0; font-family: var(--font-display); font-weight: 500; font-size: 1.75rem; line-height: 1.1; letter-spacing: -0.02em; font-feature-settings: 'tnum'; white-space: nowrap; }

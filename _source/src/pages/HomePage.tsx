@@ -115,7 +115,7 @@ export default function HomePage() {
 
       <section className="bg-white py-24 md:py-36" aria-labelledby="terms-h" data-rv>
         <div className="wrap grid12 items-center gap-y-12">
-          <Reveal id="blower" alt="A crew member clearing a driveway with a Toro snowblower" sizes="(min-width: 1024px) 45vw, 100vw" className="col-span-12 aspect-[4/3] lg:col-span-6 lg:aspect-[5/6]" from="right" />
+          <Reveal id="blower" alt="A crew member clearing a driveway with a Toro snowblower" sizes="(min-width: 1024px) 45vw, 100vw" className="col-span-12 aspect-[4/3] lg:col-span-6 lg:aspect-[5/6]" from="right" position="88% 50%" />
           <div className="col-span-12 lg:col-span-5 lg:col-start-8">
             <Idx n="07">Season contracts</Idx>
             <h2 id="terms-h" className="d2 mt-8"><L>How a season contract works</L></h2>

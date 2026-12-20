@@ -52,7 +52,7 @@ function Row({ c, max }: { c: CityWx; max: number }) {
     <li className="wx-row">
       <div>
         <h3 className="h3 m-0">{c.name}</h3>
-        <p className="wx-temp">{deg(c.temp)}</p>
+        <p className="wx-temp">{deg(c.temp).replace('\u00b0C', '')}<span className="wx-unit">{'\u00b0C'}</span></p>
         <p className="m-0 text-[0.95rem] text-white/70">Feels like {deg(c.feels)}<span className="mx-2 text-white/30" aria-hidden="true">/</span>Wind {Math.round(c.wind)} km/h{c.gust >= 40 ? `, gusts ${Math.round(c.gust)}` : ''}</p>
       </div>
       <dl className="wx-figs">
