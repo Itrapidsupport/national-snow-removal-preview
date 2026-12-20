@@ -117,6 +117,8 @@ async function start() {
       emit(wx)
     } catch { return emit(null) }
   }
+  // GeoMet is slow (often 10 s+). Start it once the page has settled so it never competes with first load.
+  await new Promise((r) => setTimeout(r, 5000))
   const al = await alerts()
   if (al && wx) { const next: Wx = { ...wx, alerts: al, state: stateOf(wx.cities, al) }; save(next); emit(next) }
 }

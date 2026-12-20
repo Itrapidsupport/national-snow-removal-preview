@@ -17,14 +17,14 @@ export function StormBar({ className = '', link = false }: { className?: string;
   const wx = useWeather()
   return (
     <div className={`stormbar ${className}`} role="status" aria-live="polite">
-      <div className="wrap flex min-h-[6.25rem] flex-wrap items-center gap-x-6 gap-y-1 py-3 md:min-h-[3.5rem] md:flex-nowrap">
+      <div className="wrap flex h-[7.9rem] flex-wrap content-start items-start gap-x-6 gap-y-1 overflow-hidden py-3 md:h-auto md:min-h-[3.5rem] md:flex-nowrap md:items-center md:overflow-visible">
         <p className="meta m-0 inline-flex w-full shrink-0 items-center gap-2.5 text-white md:w-auto"><Dot state={wx?.state} />{wx ? `Live · ${TONE[wx.state]}` : 'Storm status'}</p>
         {wx ? (
-          <p className="m-0 min-w-0 flex-1 text-[0.95rem] text-white/90 md:truncate">
-            {ticker(wx).map((t, i) => <span key={i}>{i ? <span className="mx-2.5 text-white/35" aria-hidden="true">/</span> : null}<span className={i === 0 ? 'font-[650] text-white tabular-nums' : 'tabular-nums'}>{i > 0 && i < 3 ? t : i === 3 ? 'Crews on standby' : t}</span></span>)}
+          <p className="m-0 line-clamp-2 min-w-0 flex-1 basis-full text-[0.95rem] text-white/90 md:line-clamp-none md:basis-0 md:truncate">
+            {ticker(wx).map((t, i) => <span key={i} className={i === 1 ? 'hidden md:inline' : undefined}>{i ? <span className="mx-2.5 text-white/35" aria-hidden="true">/</span> : null}<span className={i === 0 ? 'font-[650] text-white tabular-nums' : 'tabular-nums'}>{i > 0 && i < 3 ? t : i === 3 ? 'Crews on standby' : t}</span></span>)}
           </p>
         ) : (
-          <p className="m-0 min-w-0 flex-1 text-[0.95rem] text-white/90 md:truncate">Crews on standby 24/7 through the winter<span className="mx-2.5 text-white/35" aria-hidden="true">/</span>Dispatch {SITE.phone}</p>
+          <p className="m-0 line-clamp-2 min-w-0 flex-1 basis-full text-[0.95rem] text-white/90 md:line-clamp-none md:basis-0 md:truncate">Crews on standby 24/7 through the winter<span className="mx-2.5 text-white/35" aria-hidden="true">/</span>Dispatch {SITE.phone}</p>
         )}
         <p className="m-0 min-h-[1.3em] w-full shrink-0 text-[0.8125rem] text-white/70 md:w-auto">
           {wx ? <>Updated {stamp(wx.at)}, Open-Meteo{wx.alerts ? ' and Environment Canada' : ''}{link ? <a href="#conditions" className="ml-3 hidden font-[600] text-white lg:inline"><span className="ul ul-on">48-hour forecast</span></a> : null}</> : null}
@@ -53,7 +53,7 @@ function Row({ c, max }: { c: CityWx; max: number }) {
       <div>
         <h3 className="h3 m-0">{c.name}</h3>
         <p className="wx-temp">{deg(c.temp).replace('\u00b0C', '')}<span className="wx-unit">{'\u00b0C'}</span></p>
-        <p className="m-0 text-[0.95rem] text-white/70">Feels like {deg(c.feels)}<span className="mx-2 text-white/30" aria-hidden="true">/</span>Wind {Math.round(c.wind)} km/h{c.gust >= 40 ? `, gusts ${Math.round(c.gust)}` : ''}</p>
+        <p className="m-0 min-h-[3.1em] text-[0.95rem] text-white/70">Feels like {deg(c.feels)}<span className="mx-2 text-white/30" aria-hidden="true">/</span>Wind {Math.round(c.wind)} km/h{c.gust >= 40 ? `, gusts ${Math.round(c.gust)}` : ''}</p>
       </div>
       <dl className="wx-figs">
         <div><dt>Last 24 h</dt><dd>{cm(c.last24)}</dd></div>
@@ -66,7 +66,7 @@ function Row({ c, max }: { c: CityWx; max: number }) {
 function RowSkeleton({ name }: { name: string }) {
   return (
     <li className="wx-row" aria-hidden="true">
-      <div><h3 className="h3 m-0">{name}</h3><p className="wx-temp text-white/25">{'\u2013\u2013\u00b0C'}</p><p className="m-0 text-[0.95rem] text-white/40">Reading the forecast</p></div>
+      <div><h3 className="h3 m-0">{name}</h3><p className="wx-temp text-white/25">{'\u2013\u2013\u00b0C'}</p><p className="m-0 min-h-[3.1em] text-[0.95rem] text-white/40">Reading the forecast</p></div>
       <dl className="wx-figs"><div><dt>Last 24 h</dt><dd className="text-white/25">{'\u2013'}</dd></div><div><dt>Next 48 h</dt><dd className="text-white/25">{'\u2013'}</dd></div></dl>
       <div className="wx-tl"><div className="wx-bars">{Array.from({ length: 48 }, (_, i) => <span key={i} className="b" />)}</div><div className="wx-axis"><span>Now</span><span>+12 h</span><span>+24 h</span><span>+36 h</span><span>+48 h</span></div></div>
     </li>
