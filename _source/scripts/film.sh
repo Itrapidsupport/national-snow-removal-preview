@@ -12,7 +12,7 @@ OUT="$APP/public/video"; IMG="$APP/public/img"; TMP="${TMPDIR:-/tmp}/nsr-film"; 
 
 # 1) master loop, 640x480 crop, lossless-ish intermediate
 "$FF" -hide_banner -loglevel error -y -i "$SRC" -filter_complex "\
-[0:v]trim=12.9:15.7,setpts=PTS-STARTPTS,crop=600:338:246:71,scale=1280:720:flags=lanczos[b];[0:v]trim=9.42:12.7,setpts=PTS-STARTPTS,crop=640:360:170:60,scale=1280:720:flags=lanczos[a];[b][a]concat=n=2:v=1:a=0,setpts=PTS/0.85,fps=24[v]" -map "[v]" -an -c:v libx264 -crf 8 -preset fast "$TMP/loop-master.mp4"
+[0:v]trim=12.9:15.7,setpts=PTS-STARTPTS,crop=576:324:270:62,scale=1280:720:flags=lanczos[b];[0:v]trim=9.42:12.7,setpts=PTS-STARTPTS,crop=560:316:286:70,scale=1280:720:flags=lanczos[a];[b][a]concat=n=2:v=1:a=0,setpts=PTS/0.85,fps=24[v]" -map "[v]" -an -c:v libx264 -crf 8 -preset fast "$TMP/loop-master.mp4"
 
 grade="eq=contrast=1.04:saturation=0.92"
 up() { echo "scale=$1:$2:flags=lanczos,$grade,unsharp=5:5:0.55:5:5:0,noise=alls=5:allf=t,format=yuv420p"; }
