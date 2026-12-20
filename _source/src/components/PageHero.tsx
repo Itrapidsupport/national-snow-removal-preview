@@ -16,7 +16,7 @@ export default function PageHero({ title, lede, img, alt = '', position, kicker,
         <>
           <Img id={img} alt={alt} priority par={!overlay} sizes="100vw" className="absolute inset-0 -z-20 h-full w-full" position={position} />
           {overlay ? <div className="absolute inset-0 -z-10">{overlay}</div> : null}
-          <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(27,33,37,.62)_0%,rgba(27,33,37,.15)_26%,rgba(27,33,37,.55)_52%,rgba(27,33,37,.94)_100%)]" />
+          <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(27,33,37,.62)_0%,rgba(27,33,37,.15)_26%,rgba(27,33,37,.55)_52%,rgba(27,33,37,.94)_100%)] md:bg-[linear-gradient(90deg,rgba(27,33,37,.85)_0%,rgba(27,33,37,.55)_45%,rgba(27,33,37,.1)_75%),linear-gradient(0deg,rgba(27,33,37,.8)_0%,rgba(27,33,37,0)_50%)]" />
         </>
       ) : null}
       <div className={`wrap ${img ? 'pt-[max(11rem,calc(78svh-30rem))] pb-12 md:pt-44 md:pb-16' : 'pt-40 pb-16 md:pt-48 md:pb-20'}`}>
