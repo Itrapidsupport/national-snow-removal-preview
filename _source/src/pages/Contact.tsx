@@ -6,7 +6,7 @@ import { SITE } from '../data/site'
 export default function Contact() {
   return (
     <>
-      <PageHero title="Contact us" lede={<p className="m-0">Questions, concerns or comments about our services. Looking for a price? The <A to="/request-a-quote" className="ul ul-on">quote form</A> is the faster route.</p>} />
+      <PageHero title="Contact us" short img="truck-rear" alt="The back of a National Snow Removal pickup with a Tornado salt spreader on a snowy road at night" position="50% 50%" lede={<p className="m-0">Questions, concerns or comments about our services. Looking for a price? The <A to="/request-a-quote" className="ul ul-on">quote form</A> is the faster route.</p>} />
       <section className="wrap py-20 md:py-28">
         <div className="grid12 gap-y-16">
           <div className="col-span-12 lg:col-span-5">

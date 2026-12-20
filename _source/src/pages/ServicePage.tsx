@@ -1,8 +1,9 @@
 import A from '../components/A'
-import Img from '../components/Img'
 import PageHero from '../components/PageHero'
 import CallBand from '../components/CallBand'
 import { L } from '../components/Lines'
+import Conditions from '../components/Weather'
+import { Idx, PhotoDrift, Reveal } from '../components/Blocks'
 import { SERVICES, type ServiceRoute } from '../data/services'
 
 const ALT: Record<string, string> = {
@@ -29,9 +30,12 @@ export default function ServicePage({ route }: { route: ServiceRoute }) {
         </div>
       </PageHero>
 
+      <Conditions only={city} n="01" />
+
       <section className="wrap py-24 md:py-32" data-rv>
-        <div className="grid12 gap-y-10">
-          <h2 className="d3 col-span-12 lg:col-span-5"><L>{svc.plan.title}</L></h2>
+        <Idx n="02">The plan</Idx>
+        <div className="grid12 mt-8 gap-y-10">
+          <h2 className="d2 col-span-12 lg:col-span-6"><L>{svc.plan.title}</L></h2>
           <p className="lede col-span-12 lg:col-span-6 lg:col-start-7">{svc.plan.body}</p>
         </div>
       </section>
@@ -39,8 +43,9 @@ export default function ServicePage({ route }: { route: ServiceRoute }) {
       <section className="border-t border-line bg-white" data-rv>
         <div className="wrap grid12 gap-y-12 py-24 md:py-32">
           <div className="col-span-12 lg:col-span-5">
-            <h2 className="d3"><L>What's included</L></h2>
-            <Img id={svc.img2} alt={ALT[svc.img2]} sizes="(min-width: 1024px) 38vw, 100vw" className="mt-10 aspect-[4/5] w-full max-lg:aspect-[4/3]" />
+            <Idx n="03">The work</Idx>
+            <h2 className="d2 mt-8"><L>What's included</L></h2>
+            <Reveal id={svc.img2} alt={ALT[svc.img2]} sizes="(min-width: 1024px) 38vw, 100vw" className="mt-10 aspect-[4/5] w-full max-lg:aspect-[4/3]" />
           </div>
           <dl className="col-span-12 m-0 lg:col-span-6 lg:col-start-7">
             {svc.included.map((x) => (
@@ -55,12 +60,14 @@ export default function ServicePage({ route }: { route: ServiceRoute }) {
 
       <section className="wrap py-24 md:py-32" data-rv>
         <div className="grid12 gap-y-8">
-          <h2 className="d3 col-span-12 lg:col-span-5"><L>Who we do this for</L></h2>
+          <div className="col-span-12 lg:col-span-5"><Idx n="04">Clients</Idx><h2 className="d2 mt-8"><L>Who we do this for</L></h2></div>
           <ul className="col-span-12 m-0 list-none p-0 lg:col-span-6 lg:col-start-7">
             {svc.who.map((w) => <li key={w} className="border-b border-line py-3.5 text-[1.125rem] font-[520]">{w}</li>)}
           </ul>
         </div>
       </section>
+
+      <section className="overflow-hidden pb-24 md:pb-32" aria-label="Photos from the route" data-rv><PhotoDrift /></section>
 
       <section className="night" data-rv>
         <div className="wrap grid12 gap-y-10 py-20 md:py-28">

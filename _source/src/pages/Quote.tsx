@@ -5,7 +5,7 @@ import { SITE } from '../data/site'
 export default function Quote() {
   return (
     <>
-      <PageHero title="Request a quote" kicker={<>Now booking winter {SITE.season}</>}
+      <PageHero title="Request a quote" short img="plow-drive" alt="A pickup with a red plow blade pushing snow off a driveway" position="50% 55%" kicker={<>Now booking winter {SITE.season}</>}
         lede={<p className="m-0">Tell us about you and your property and we will send a free quote. Quotes are processed within 3 days of your request.</p>} />
       <section className="wrap py-20 md:py-28">
         <div className="grid12 gap-y-14">

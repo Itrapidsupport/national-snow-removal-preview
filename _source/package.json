@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/postbuild.mjs",
     "serve": "node scripts/serve.cjs",
-    "deploy": "bash scripts/deploy.sh"
+    "deploy": "bash scripts/deploy-pages.sh"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
@@ -17,9 +17,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.4",
-    "three": "^0.186.1",
-    "@fontsource-variable/big-shoulders-display": "^5.3.1",
-    "@fontsource-variable/archivo": "^5.3.1"
+    "three": "^0.186.1"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.0",

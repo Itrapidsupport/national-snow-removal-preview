@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # NSR brand film (NK, 2026-12-20, 848x480) -> home hero loop + full film for the lightbox + poster.
-# Loop = streetlight shot (0.2-3.05s) + plow footage (9.42-15.58s), cropped to x>=336 and inside the letterbox so no burned-in text
+# v3 (NK: open on the plows): loop = orange plow blade pass (12.9-15.7s, crop right of the '24/7' title) then the plow tractor
+# approaching with its lights on (9.42-12.7s, crop right of the logo). 16:9. The streetlight shot is gone., cropped to x>=336 and inside the letterbox so no burned-in text
 # (the 4:17 AM title, logo and "24/7 Winter Standby" all sit in the left quarter), slowed to 0.85x.
 # No AI upscaler installed locally -> lanczos upscale + mild unsharp + fine temporal grain to hide softness.
 set -euo pipefail
@@ -11,20 +12,19 @@ OUT="$APP/public/video"; IMG="$APP/public/img"; TMP="${TMPDIR:-/tmp}/nsr-film"; 
 
 # 1) master loop, 640x480 crop, lossless-ish intermediate
 "$FF" -hide_banner -loglevel error -y -i "$SRC" -filter_complex "\
-[0:v]trim=0.2:3.05,setpts=PTS-STARTPTS[a];[0:v]trim=9.42:15.58,setpts=PTS-STARTPTS[b];\
-[a][b]concat=n=2:v=1:a=0,crop=512:384:336:48,setpts=PTS/0.85,fps=24[v]" -map "[v]" -an -c:v libx264 -crf 8 -preset fast "$TMP/loop-master.mp4"
+[0:v]trim=12.9:15.7,setpts=PTS-STARTPTS,crop=600:338:246:71,scale=1280:720:flags=lanczos[b];[0:v]trim=9.42:12.7,setpts=PTS-STARTPTS,crop=640:360:170:60,scale=1280:720:flags=lanczos[a];[b][a]concat=n=2:v=1:a=0,setpts=PTS/0.85,fps=24[v]" -map "[v]" -an -c:v libx264 -crf 8 -preset fast "$TMP/loop-master.mp4"
 
 grade="eq=contrast=1.04:saturation=0.92"
 up() { echo "scale=$1:$2:flags=lanczos,$grade,unsharp=5:5:0.55:5:5:0,noise=alls=5:allf=t,format=yuv420p"; }
 
 # 2) desktop 1600x1200, mobile 960x720: H.264 MP4 (faststart) + AV1 WebM
-"$FF" -hide_banner -loglevel error -y -i "$TMP/loop-master.mp4" -vf "$(up 1600 1200)" -c:v libx264 -profile:v high -preset slow -crf 25 -maxrate 4M -bufsize 8M -movflags +faststart -an "$OUT/hero-1200.mp4"
-"$FF" -hide_banner -loglevel error -y -i "$TMP/loop-master.mp4" -vf "$(up 960 720)" -c:v libx264 -profile:v high -preset slow -crf 26 -maxrate 1.8M -bufsize 3.6M -movflags +faststart -an "$OUT/hero-720.mp4"
-"$FF" -hide_banner -loglevel error -y -i "$TMP/loop-master.mp4" -vf "$(up 1600 1200)" -c:v libsvtav1 -crf 38 -preset 6 -an "$OUT/hero-1200.webm"
-"$FF" -hide_banner -loglevel error -y -i "$TMP/loop-master.mp4" -vf "$(up 960 720)" -c:v libsvtav1 -crf 40 -preset 6 -an "$OUT/hero-720.webm"
+"$FF" -hide_banner -loglevel error -y -i "$TMP/loop-master.mp4" -vf "$(up 1600 900)" -c:v libx264 -profile:v high -preset slow -crf 25 -maxrate 4M -bufsize 8M -movflags +faststart -an "$OUT/hero-1200.mp4"
+"$FF" -hide_banner -loglevel error -y -i "$TMP/loop-master.mp4" -vf "$(up 960 540)" -c:v libx264 -profile:v high -preset slow -crf 26 -maxrate 1.8M -bufsize 3.6M -movflags +faststart -an "$OUT/hero-720.mp4"
+"$FF" -hide_banner -loglevel error -y -i "$TMP/loop-master.mp4" -vf "$(up 1600 900)" -c:v libsvtav1 -crf 38 -preset 6 -an "$OUT/hero-1200.webm"
+"$FF" -hide_banner -loglevel error -y -i "$TMP/loop-master.mp4" -vf "$(up 960 540)" -c:v libsvtav1 -crf 40 -preset 6 -an "$OUT/hero-720.webm"
 
 # 3) poster = first frame of the plow shot (what the loop shows most), same grade, AVIF + WebP
-"$FF" -hide_banner -loglevel error -y -ss 3.6 -i "$TMP/loop-master.mp4" -frames:v 1 -vf "scale=1600:1200:flags=lanczos,$grade,unsharp=5:5:0.55:5:5:0" "$TMP/poster.png"
+"$FF" -hide_banner -loglevel error -y -ss 1.6 -i "$TMP/loop-master.mp4" -frames:v 1 -vf "scale=1600:900:flags=lanczos,$grade,unsharp=5:5:0.55:5:5:0" "$TMP/poster.png"
 python3 - "$TMP/poster.png" "$IMG" <<'EOF'
 import sys
 from PIL import Image

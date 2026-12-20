@@ -50,6 +50,10 @@ export const REVIEWS = [
   { name: 'milad hanna', when: 'February 2026', text: "Always on time !! Never disappointing. Salting and removal. Even at times we don't move the cars from the drive way, they manage all around on their own. Thank you guys." },
   { name: '401 Glock', when: 'September 2026', text: "Great job every time. I highly recommend National Snow Removal. I just signed up for our third season at our grandmas place, was very impressed with the care and work." },
   { name: 'Vithushan Kavimithihan', when: 'September 2026', text: 'Great service every year, prices are great and looking forward to the services this year to my commercial property.' },
+  { name: 'Panchali Herath', when: 'September 2026', text: 'Got a quote from them for my properties and was really happy with the quote. Exceptional services as well. Looking forward to using them every year!' },
+  { name: 'Tharul Wijerathne', when: 'September 2026', text: 'Used them for our residential property last winter and had no complaints. Looking forward to using them again this year.' },
+  { name: 'Makil Matheesan', when: 'September 2026', text: 'Great service as usual every year and great prices, looking forward to this year!' },
+  { name: 'Oscar samyr Mayo Aliaga', when: 'January 2026', text: 'Great service and very professional. Everything was done properly and on time.' },
 ]
 
 export const FAQ: { group: string; items: { q: string; a: string }[] }[] = [

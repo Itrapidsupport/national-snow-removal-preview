@@ -38,7 +38,8 @@ export default function Footer() {
           <a href={SITE.social.facebook} className="ul hover:text-white" rel="noopener" target="_blank">Facebook</a>
           <a href={SITE.social.instagram} className="ul hover:text-white" rel="noopener" target="_blank">Instagram</a>
         </div>
-        <hr className="rule mt-10" />
+        <p className="wordmark mt-16" aria-hidden="true">National Snow<span>.</span></p>
+        <hr className="rule mt-8" />
         <div className="mt-6 flex flex-wrap justify-between gap-4 text-[0.875rem] text-white/60">
           <p>Copyright © {SITE.legal} 2026/2027. <A to="/terms-of-use" className="ul">Terms</A> <span aria-hidden="true">/</span> <A to="/privacy-policy" className="ul">Privacy policy</A></p>
           <p>Design preview prepared by IT Rapid Support. Not the live site; forms do not send.</p>

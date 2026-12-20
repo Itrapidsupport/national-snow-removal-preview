@@ -5,7 +5,7 @@ import { FAQ } from '../data/site'
 export default function Faq() {
   return (
     <>
-      <PageHero title="Questions" lede={<p className="m-0">Billing, services and the areas we cover. If your question is not here, call 1 (888) 707-8484.</p>} />
+      <PageHero title="Questions" short img="shovel" alt="A crew member clearing snow by hand" position="50% 40%" lede={<p className="m-0">Billing, services and the areas we cover. If your question is not here, call 1 (888) 707-8484.</p>} />
       <section className="wrap py-20 md:py-28">
         {FAQ.map((g) => (
           <div key={g.group} className="grid12 gap-y-6 border-t-2 border-asphalt py-10 first:border-t-0 first:pt-0">

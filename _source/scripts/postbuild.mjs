@@ -12,7 +12,7 @@ let shell = readFileSync(join(root, 'index.html'), 'utf8')
 // Inline the (small) stylesheet so first paint needs no extra round trip; font URLs are already absolute (base path).
 shell = shell.replace(/<link rel="stylesheet" crossorigin href="([^"]+)">/, (_, href) => {
   const css = readFileSync(join(root, href.replace(/^\/national-snow-removal-preview\//, '')), 'utf8')
-  const pre = [...css.matchAll(/url\((\/[^)]*(?:big-shoulders-display-latin-wght|archivo-latin-wght)-normal[^)]*\.woff2)\)/g)].map((m) => m[1])
+  const pre = [...css.matchAll(/url\((\/[^)]*(?:general-sans|inter-tight)-latin-var[^)]*\.woff2)\)/g)].map((m) => m[1])
   return [...new Set(pre)].map((u) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="${u}">`).join('') + `<style>${css}</style>`
 })
 // Load the app bundle after the load event: the prerendered HTML is complete and the hero animates in pure CSS,
