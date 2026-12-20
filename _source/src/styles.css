@@ -1,0 +1,128 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/big-shoulders-display';
+@import '@fontsource-variable/archivo/wght.css';
+
+/* NSR v2 tokens: see ../art-direction.md. Asphalt / Snowbank / Salt / NSR blue (logo) / Beacon (truck strobes). */
+:root {
+  --n-asphalt: #1b2125;
+  --n-asphalt-2: #232b30;
+  --n-snow: #eef1f2;
+  --n-white: #ffffff;
+  --n-salt: #c9d0d4;
+  --n-line: #d5dbde;
+  --n-blue: #1c74a4;
+  --n-blue-ink: #145b82;
+  --n-beacon: #f0a020;
+  --n-mute: #56626a;
+  --n-header-h: 76px;
+  --n-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --color-asphalt: var(--n-asphalt);
+  --color-asphalt-2: var(--n-asphalt-2);
+  --color-snow: var(--n-snow);
+  --color-salt: var(--n-salt);
+  --color-line: var(--n-line);
+  --color-blue: var(--n-blue);
+  --color-blue-ink: var(--n-blue-ink);
+  --color-beacon: var(--n-beacon);
+  --color-mute: var(--n-mute);
+  --font-display: 'Big Shoulders Display Variable', 'Arial Narrow', sans-serif;
+  --font-sans: 'Archivo Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--n-header-h) + 16px); }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  body {
+    margin: 0; background: var(--n-snow); color: var(--n-asphalt);
+    font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.6;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip;
+  }
+  img { max-width: 100%; height: auto; }
+  :focus-visible { outline: 2px solid var(--n-blue); outline-offset: 3px; }
+  .night :focus-visible { outline-color: var(--n-beacon); }
+  ::selection { background: var(--n-blue); color: #fff; }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: clamp(20px, 4.2vw, 64px); }
+  .grid12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 32px); }
+
+  .d1, .d2, .d3 { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; line-height: 0.86; letter-spacing: -0.005em; text-wrap: balance; margin: 0; }
+  .d1 { font-size: clamp(3.4rem, 7.4vw, 8.5rem); }
+  .hero-h1 { font-size: clamp(3.6rem, 9.2vw, 10rem); }
+  .d2 { font-size: clamp(2.75rem, 6.6vw, 7rem); }
+  .d3 { font-size: clamp(2.1rem, 4.2vw, 4.25rem); line-height: 0.9; }
+  .h3 { font-weight: 650; font-size: clamp(1.25rem, 1.6vw, 1.6rem); line-height: 1.2; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+  .lede { font-size: clamp(1.1rem, 1.35vw, 1.3rem); line-height: 1.55; max-width: 38em; text-wrap: pretty; }
+  .meta { font-stretch: 112%; font-size: 0.8125rem; font-weight: 560; letter-spacing: 0.01em; }
+  .prose-n p { margin: 0 0 1em; max-width: 66ch; text-wrap: pretty; }
+  .prose-n h2 { font-weight: 650; font-size: 1.45rem; line-height: 1.25; margin: 2.2em 0 0.6em; }
+  .prose-n h3 { font-weight: 650; font-size: 1.1rem; margin: 1.6em 0 0.4em; }
+  .prose-n ul { margin: 0 0 1.2em; padding-left: 1.1em; max-width: 66ch; }
+  .prose-n li { margin: 0.3em 0; }
+  .prose-n a { color: var(--n-blue-ink); text-decoration: underline; text-underline-offset: 3px; }
+  .muted { color: var(--n-mute); }
+  .night .muted { color: rgba(238, 241, 242, 0.72); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.6em; min-height: 52px; padding: 0 1.5rem; font-weight: 620; font-size: 1rem; font-stretch: 106%; background: var(--n-blue); color: #fff; border-radius: 2px; transition: background-color .25s var(--n-ease); white-space: nowrap; }
+  .btn:hover { background: var(--n-blue-ink); }
+  .btn-light { background: var(--n-snow); color: var(--n-asphalt); }
+  .btn-light:hover { background: #fff; }
+  .ul { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size .45s var(--n-ease); padding-bottom: 2px; }
+  .ul:hover, .ul:focus-visible { background-size: 100% 1.5px; }
+  .ul-on { background-size: 100% 1.5px; }
+  .ul-on:hover { background-size: 0 1.5px; background-position: 100% 100%; }
+
+  .rule { border: 0; border-top: 1px solid var(--n-line); margin: 0; }
+  .night .rule { border-top-color: rgba(255, 255, 255, 0.16); }
+  .night { background: var(--n-asphalt); color: var(--n-snow); }
+
+  .skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--n-asphalt); color: #fff; padding: 10px 16px; }
+  .skip:focus { top: 12px; }
+
+  .field label { display: block; font-weight: 600; font-size: 0.9375rem; margin-bottom: 6px; }
+  .field input, .field select, .field textarea { width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid #9aa5ab; background: #fff; border-radius: 2px; font: inherit; color: inherit; }
+  .field textarea { min-height: 130px; }
+  .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--n-blue); outline-offset: 0; border-color: var(--n-blue); }
+  .field [aria-invalid='true'] { border-color: #b3261e; }
+  .field .err { color: #b3261e; font-size: 0.875rem; margin-top: 4px; }
+}
+
+/* ---------- Motion (hidden states only under html.mk-js; SSR HTML stays visible without JS) ---------- */
+.mk-js .rise > .ri { transform: translateY(105%); }
+.rise { display: block; overflow: hidden; padding-bottom: 0.04em; margin-bottom: -0.04em; }
+.rise > .ri { display: block; transition: transform 1.1s var(--n-ease); transition-delay: calc(var(--d, 0) * 90ms + 120ms); }
+.mk-js .in .rise > .ri, .mk-js .rise.in > .ri { transform: none; }
+
+.mk-js .fade { opacity: 0; transition: opacity .9s var(--n-ease) .35s; }
+.mk-js .in .fade, .mk-js .fade.in { opacity: 1; }
+
+.par { overflow: hidden; }
+
+/* Hero blocks animate with pure CSS from first paint (no wait for hydration, so LCP is not delayed). */
+@keyframes n-rise { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes n-fade { from { opacity: 0; } to { opacity: 1; } }
+.mk-js .hero-rise .rise > .ri { transform: none; animation: n-rise 1s var(--n-ease) both; animation-delay: calc(var(--d, 0) * 90ms + 60ms); }
+.mk-js .hero-rise .fade { opacity: 1; animation: n-fade .9s var(--n-ease) .45s both; }
+.par img { will-change: transform; }
+
+.svc-row .svc-arrow { transition: transform .5s var(--n-ease); }
+.svc-row:hover .svc-arrow { transform: translateX(10px); }
+.svc-peek { position: fixed; left: 0; top: 0; width: 340px; aspect-ratio: 4/3; pointer-events: none; z-index: 30; opacity: 0; transform: translate3d(-50%, -50%, 0) scale(.9); transition: opacity .3s var(--n-ease), scale .4s var(--n-ease); overflow: hidden; }
+.svc-peek.on { opacity: 1; scale: 1; }
+
+.map-city { transition: opacity .3s; }
+.map-wrap:has(.map-link:hover) .map-city:not(:has(.map-link:hover)) { opacity: .45; }
+
+details.qa > summary { list-style: none; cursor: pointer; }
+details.qa > summary::-webkit-details-marker { display: none; }
+details.qa .pm { transition: transform .35s var(--n-ease); }
+details.qa[open] .pm { transform: rotate(45deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
