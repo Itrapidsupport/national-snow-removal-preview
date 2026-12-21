@@ -4,7 +4,9 @@
 .rounded-photo, .rounded-photo img { border-radius: 18px; }
 .btn-yellow { background: var(--nh-yellow); color: var(--nh-ink); }
 .btn-yellow:hover { background: var(--nh-yellow-hi); }
-.idx > span { color: var(--n-blue); }
+.idx > span { color: var(--n-blue-ink); }
+.night .idx > span { color: #9ad8fa; }
+.night .idx { color: rgba(255,255,255,.85); }
 .figs { border-top-color: var(--n-blue); }
 
 /* kicker + "coming" badge */

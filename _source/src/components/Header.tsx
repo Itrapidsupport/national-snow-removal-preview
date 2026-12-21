@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import A from './A'
 import MobileMenu from './MobileMenu'
@@ -114,18 +114,36 @@ function StatusBar() {
   const [paused, setPaused] = useState(false)
   const [hold, setHold] = useState(false)
   const [still, setStill] = useState(false)
+  const [tick, setTick] = useState(0)
   useEffect(() => setStill(prefersReduced()), [])
   useEffect(() => { if (i >= msgs.length) setI(0) }, [msgs, i])
+  const m = msgs[Math.min(i, msgs.length - 1)]
+  // Long messages slide sideways once (there and back) instead of being cut; the bar waits for the slide before rotating.
+  const clip = useRef<HTMLSpanElement>(null)
+  const [slide, setSlide] = useState(0)
+  const useIso = typeof window === 'undefined' ? useEffect : useLayoutEffect
+  useIso(() => {
+    const c = clip.current, t = c?.firstElementChild as HTMLElement | null
+    if (!c || !t) return
+    const measure = () => setSlide(Math.max(0, Math.ceil(t.scrollWidth - c.clientWidth)))
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(c)
+    return () => ro.disconnect()
+  }, [m.text])
   useEffect(() => {
     if (msgs.length < 2 || paused || hold || still) return
-    const t = window.setInterval(() => { if (!document.hidden) setI((x) => (x + 1) % msgs.length) }, 6500)
-    return () => clearInterval(t)
-  }, [msgs.length, paused, hold, still])
-  const m = msgs[Math.min(i, msgs.length - 1)]
+    const wait = Math.max(6500, (Math.max(3, slide / 45) * 2 + 4.5) * 1000)
+    const t = window.setTimeout(() => { if (!document.hidden) setI((x) => (x + 1) % msgs.length); else setTick((n) => n + 1) }, wait)
+    return () => clearTimeout(t)
+  }, [msgs.length, paused, hold, still, i, slide, tick])
+  const dur = Math.max(3, slide / 45)
   const body = (
     <>
       <ToneIcon tone={m.tone} />
-      <span className="nh-status-txt">{m.text}</span>
+      <span ref={clip} className={`nh-status-clip ${slide > 2 && !still ? 'marquee is-long' : ''}`} style={slide > 2 ? { ['--shift' as string]: `-${slide}px`, ['--dur' as string]: `${dur}s` } : undefined}>
+        <span className="nh-status-txt" title={m.text}>{m.text}</span>
+      </span>
     </>
   )
   const stop = paused || still
