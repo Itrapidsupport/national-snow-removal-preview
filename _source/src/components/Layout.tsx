@@ -18,7 +18,7 @@ export default function Layout() {
     document.getElementById('main')?.focus({ preventScroll: true })
   }, [pathname])
   return (
-    <SmoothScroll anchorOffset={-92}>
+    <SmoothScroll anchorOffset={0}>
       <a href="#main" className="skip">Skip to content</a>
       <Seo />
       <Header />

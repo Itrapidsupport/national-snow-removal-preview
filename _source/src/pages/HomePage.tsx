@@ -1,3 +1,5 @@
+import Planner from '../components/Planner'
+import Compare from '../components/Compare'
 import A from '../components/A'
 import Img from '../components/Img'
 import { L } from '../components/Lines'
@@ -30,8 +32,9 @@ export default function HomePage() {
           </h1>
           <div className="mt-8 grid gap-8 md:mt-10 md:grid-cols-12 md:items-end">
             <p className="lede text-white/90 md:col-span-6 lg:col-span-5">National Snow Removal plows and salts homes in Brampton, Mississauga and Caledon, and commercial properties across the GTA. Seasonal contracts, crews on standby all winter, since 2010.</p>
-            <div className="fade flex flex-wrap items-center gap-x-8 gap-y-4 md:col-span-6 md:justify-end lg:col-span-7">
+            <div className="fade flex flex-wrap items-center gap-x-6 gap-y-3 md:col-span-6 md:justify-end lg:col-span-7">
               <A to="/request-a-quote" className="btn">Request a free quote</A>
+              <a className="map-jump" href="#coverage" onClick={() => document.getElementById('coverage')?.focus({ preventScroll: true })}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="m2 5 6-3 8 3 6-3v17l-6 3-8-3-6 3zM8 2v17m8-14v17"/></svg>Service map</a>
               <FilmLightbox />
             </div>
           </div>
@@ -39,12 +42,13 @@ export default function HomePage() {
         <StormBar className="relative" link />
       </section>
 
-      <Conditions n="01" />
+      <GtaMap />
+      <Conditions n="02" />
 
       <section className="py-24 md:py-36" data-rv>
         <div className="wrap grid12 gap-y-14">
           <div className="col-span-12 lg:col-span-6">
-            <Idx n="02">Who we are</Idx>
+            <Idx n="03">Who we are</Idx>
             <h2 className="d2 mt-8"><L>A Brampton crew that works the night shift</L></h2>
             <p className="lede mt-8">We started in Peel Region in 2010 and we are still based there. Snow falls on its own schedule, so our crews are on standby around the clock for the whole winter, overnight included.</p>
             <dl className="figs mt-12">
@@ -61,11 +65,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      <StormStack n="03" />
+      <StormStack n="04" />
 
       <section className="bg-white py-24 md:py-36" aria-labelledby="svc-h" data-rv>
         <div className="wrap">
-          <Idx n="04">What we do</Idx>
+          <Idx n="05">What we do</Idx>
           <div className="grid12 mt-8 items-end gap-y-6">
             <h2 id="svc-h" className="d2 col-span-12 lg:col-span-7"><L>Four ways we keep a property open</L></h2>
             <p className="lede muted col-span-12 lg:col-span-4 lg:col-start-9">Residential work in Brampton, Mississauga and Caledon. Commercial snow and ice management anywhere in the GTA.</p>
@@ -75,14 +79,17 @@ export default function HomePage() {
         <div className="wrap mt-10"><A to="/services" className="font-[600] text-blue-ink"><span className="ul ul-on">All services</span></A></div>
       </section>
 
+      <Planner />
+
       <section className="overflow-hidden py-24 md:py-36" aria-labelledby="kit-h" data-rv>
         <div className="wrap">
-          <Idx n="05">On the route</Idx>
+          <Idx n="07">On the route</Idx>
           <div className="grid12 mt-8 items-end gap-y-6">
             <h2 id="kit-h" className="d2 col-span-12 lg:col-span-7"><L>The trucks, machines and people doing the work</L></h2>
             <p className="lede muted col-span-12 lg:col-span-4 lg:col-start-9">Plow trucks, salt spreaders, skid steers and sidewalk machines, plus Toro snowblowers and hand shovels for tight driveways.</p>
           </div>
         </div>
+        <Compare />
         <div className="mt-14"><PhotoDrift /></div>
         <div className="wrap mt-10"><A to="/products" className="font-[600] text-blue-ink"><span className="ul ul-on">Equipment and products</span></A></div>
       </section>
@@ -96,28 +103,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="night py-24 md:py-36" aria-labelledby="map-h" data-rv>
-        <div className="wrap grid12 gap-y-12">
-          <div className="col-span-12 lg:col-span-4">
-            <Idx n="06">Where we work</Idx>
-            <h2 id="map-h" className="d2 mt-8"><L>Based in Brampton. Working across the GTA.</L></h2>
-            <p className="lede mt-6 text-white/80">Homes in Brampton, Mississauga and Caledon. Commercial sites across the GTA.</p>
-            <ul className="citylist mt-10">
-              {['Brampton', 'Mississauga', 'Caledon', 'Toronto', 'Etobicoke', 'Vaughan', 'Woodbridge', 'North York'].map((c, i) => (
-                <li key={c}><span className={i < 3 ? 'text-[#7cc4ea]' : ''}>{c}</span><span className="meta text-white/55">{i < 3 ? 'Homes and commercial' : 'Commercial'}</span></li>
-              ))}
-            </ul>
-            <A to="/service-areas" className="mt-8 inline-block font-[600] text-white"><span className="ul ul-on">See every service area</span></A>
-          </div>
-          <div className="col-span-12 lg:col-span-8"><GtaMap /></div>
-        </div>
-      </section>
-
       <section className="bg-white py-24 md:py-36" aria-labelledby="terms-h" data-rv>
         <div className="wrap grid12 items-center gap-y-12">
           <Reveal id="blower" alt="A crew member clearing a driveway with a Toro snowblower" sizes="(min-width: 1024px) 45vw, 100vw" className="col-span-12 aspect-[4/3] lg:col-span-6 lg:aspect-[5/6]" from="right" position="88% 50%" />
           <div className="col-span-12 lg:col-span-5 lg:col-start-8">
-            <Idx n="07">Season contracts</Idx>
+            <Idx n="08">Season contracts</Idx>
             <h2 id="terms-h" className="d2 mt-8"><L>How a season contract works</L></h2>
             <p className="lede mt-6">You sign once and we come back every time it snows, without a call from you. The price covers the whole winter.</p>
             <dl className="terms mt-10">
@@ -130,7 +120,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <Reviews n="08" />
+      <Reviews n="09" />
 
       <CallBand />
     </>

@@ -1,25 +1,25 @@
-// Live winter conditions for the three cities NSR clears homes in. Runs in the browser only (static hosting):
+// Live winter conditions for all named service areas; the main ticker and alerts stay specific to Peel. Runs in the browser only (static hosting):
 //   Open-Meteo forecast API (no key, CORS *): current temp / feels-like / wind, hourly snowfall (cm), 1 past day + 3 days
 //   Environment and Climate Change Canada, MSC GeoMet OGC API "weather-alerts" (CORS *): public alerts over Peel Region
 // Cached 10 minutes in localStorage. Any failure -> null and the UI falls back to static copy (never an error message).
 // Wording rule: this is a forecast/status readout. It never says crews are out; only "on standby".
 import { useEffect, useState } from 'react'
 
-export const WX_CITIES = [
-  { name: 'Brampton', lat: 43.7315, lng: -79.7624 },
-  { name: 'Mississauga', lat: 43.589, lng: -79.6441 },
-  { name: 'Caledon', lat: 43.8668, lng: -79.8586 },
-] as const
-
+import { CITIES } from '../data/site'
+export const LOCATIONS = CITIES
+export const WX_CITIES = CITIES.filter(c => c.kind === 'res')
+export type Area = typeof LOCATIONS[number]['name']
+export const nextDay = (c: CityWx) => +c.hours.slice(0, 24).reduce((n, h) => n + h.cm, 0).toFixed(2)
+export const residential = (name: string) => WX_CITIES.some(c => c.name === name)
 export type Hour = { t: string; cm: number; temp: number }
 export type CityWx = { name: string; temp: number; feels: number; wind: number; gust: number; code: number; snowNow: number; last24: number; next48: number; hours: Hour[]; first: string | null }
 export type Alert = { name: string; type: string; winter: boolean }
 export type WxState = 'clear' | 'coming' | 'active' | 'warning'
-export type Wx = { at: number; cities: CityWx[]; alerts: Alert[] | null; state: WxState }
+export type Wx = { at: number; cities: CityWx[]; mapCities: CityWx[]; alerts: Alert[] | null; state: WxState }
 
-const KEY = 'nsr.wx.v2'
+const KEY = 'nsr.wx.v4.1'
 const TTL = 10 * 60 * 1000
-const OM = 'https://api.open-meteo.com/v1/forecast?latitude=' + WX_CITIES.map((c) => c.lat).join(',') + '&longitude=' + WX_CITIES.map((c) => c.lng).join(',') +
+const OM = 'https://api.open-meteo.com/v1/forecast?latitude=' + LOCATIONS.map((c) => c.lat).join(',') + '&longitude=' + LOCATIONS.map((c) => c.lng).join(',') +
   '&current=temperature_2m,apparent_temperature,snowfall,wind_speed_10m,wind_gusts_10m,weather_code&hourly=snowfall,temperature_2m&past_days=1&forecast_days=3&timezone=America%2FToronto&wind_speed_unit=kmh'
 const ECCC = 'https://api.weather.gc.ca/collections/weather-alerts/items?f=json&bbox=-80.15,43.47,-79.52,43.99&limit=100'
 const SNOW_CODES = new Set([71, 73, 75, 77, 85, 86, 66, 67])
@@ -43,12 +43,13 @@ function city(name: string, d: OmLoc): CityWx {
   const h = d.hourly
   let i = 0
   for (let k = 0; k < h.time.length; k++) if (h.time[k] <= d.current.time) i = k
+  if (h.snowfall.slice(i+1,i+49).length < 48 || h.snowfall.slice(i+1,i+49).some(v => !Number.isFinite(v))) throw new Error('Incomplete forecast')
   const hours = h.time.slice(i + 1, i + 49).map((t, k) => ({ t, cm: Math.max(0, h.snowfall[i + 1 + k] ?? 0), temp: h.temperature_2m[i + 1 + k] ?? 0 }))
   const first = hours.find((x) => x.cm >= 0.1)
   return {
     name, temp: d.current.temperature_2m, feels: d.current.apparent_temperature, wind: d.current.wind_speed_10m, gust: d.current.wind_gusts_10m,
     code: d.current.weather_code, snowNow: d.current.snowfall,
-    last24: r1(sum(h.snowfall.slice(Math.max(0, i - 23), i + 1))), next48: r1(sum(hours.map((x) => x.cm))), hours, first: first ? first.t : null,
+    last24: r1(sum(h.snowfall.slice(Math.max(0, i - 23), i + 1))), next48: +sum(hours.map((x) => x.cm)).toFixed(2), hours, first: first ? first.t : null,
   }
 }
 
@@ -103,16 +104,17 @@ const save = (w: Wx) => { try { localStorage.setItem(KEY, JSON.stringify(w)) } c
 async function start() {
   try {
     const c = JSON.parse(localStorage.getItem(KEY) || 'null') as Wx | null
-    if (c && Date.now() - c.at < TTL && c.cities?.length === 3) { emit(c); if (c.alerts) return }
+    if (c && Date.now() - c.at < TTL && c.mapCities?.length === LOCATIONS.length) { emit(c); if (c.alerts) return }
   } catch { /* private mode / bad cache */ }
-  let wx = current ?? null
+  let wx = current && Date.now() - current.at < TTL ? current : null
   if (!wx) {
     try {
       const list = (await get(OM)) as OmLoc[]
-      if (!Array.isArray(list) || list.length !== WX_CITIES.length) return emit(null)
-      const cities = list.map((d, i) => city(WX_CITIES[i].name, d))
-      if (cities.some((c) => !Number.isFinite(c.temp))) return emit(null)
-      wx = { at: Date.now(), cities, alerts: null, state: stateOf(cities, null) }
+      if (!Array.isArray(list) || list.length !== LOCATIONS.length) return emit(null)
+      const mapCities = list.map((d, i) => city(LOCATIONS[i].name, d))
+      const cities = mapCities.filter(c => residential(c.name))
+      if (mapCities.some((c) => !Number.isFinite(c.temp))) return emit(null)
+      wx = { at: Date.now(), cities, mapCities, alerts: null, state: stateOf(cities, null) }
       save(wx)
       emit(wx)
     } catch { return emit(null) }
@@ -129,7 +131,14 @@ export function useWeather(): Wx | null | undefined {
   useEffect(() => {
     subs.add(setWx)
     if (current !== undefined) setWx(current)
-    if (!started) { started = true; void start() }
+    if (!started) {
+      started = true
+      void start()
+      window.setInterval(() => { if (!document.hidden && subs.size) void start() }, TTL)
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && (!current || Date.now() - current.at >= TTL)) void start()
+      })
+    }
     return () => { subs.delete(setWx) }
   }, [])
   return wx
@@ -162,13 +171,13 @@ export function headline(w: Wx): { title: string; line: string; alert: string | 
     return { title: `Snow is falling in ${where.length === 3 ? 'Peel Region' : where.join(' and ')}.`, line: `${top.next48 >= 0.5 ? `Another ${cm(top.next48)} forecast in ${top.name} over the next 48 hours. ` : ''}${standby}`, alert }
   }
   if (w.state === 'coming') return { title: `${cm(top.next48)} of snow on the way for ${top.name}.`, line: `${top.first ? `Forecast to start ${when(top.first, w.at)}. ` : ''}${standby}`, alert }
-  return { title: 'No snow in the next 48 hours.', line: 'Crews stay on standby all winter, day and night.', alert }
+  return { title: top.next48>0 ? 'Light snow in the next 48 hours.' : 'No snow in the next 48 hours.', line: 'Crews stay on standby all winter, day and night.', alert }
 }
 
 /** One-line status for the hero bar. */
 export function ticker(w: Wx): string[] {
   const b = w.cities[0]
   const top = [...w.cities].sort((a, b2) => b2.next48 - a.next48)[0]
-  const snow = w.state === 'clear' ? 'no snow in the next 48 h' : top.next48 >= 0.5 ? `${cm(top.next48)} expected${top.first ? ` from ${when(top.first, w.at)}` : ''}${top.name !== b.name ? ` in ${top.name}` : ''}` : 'light snow now'
+  const snow = w.state === 'clear' ? (top.next48>0 ? 'light snow within 48 h' : 'no snow within 48 h') : top.next48 >= 0.5 ? `${cm(top.next48)} expected${top.first ? ` from ${when(top.first, w.at)}` : ''}${top.name !== b.name ? ` in ${top.name}` : ''}` : w.state==='warning' ? 'check weather alerts' : 'light snow now'
   return [`${b.name} ${deg(b.temp)}`, `feels like ${deg(b.feels)}`, snow, 'crews on standby']
 }

@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './v3.css';
+@import './interactive.css';
 
 /* Self-hosted, Latin-subset variable fonts. General Sans (Fontshare/ITF, free commercial) for display,
    Inter Tight (OFL) for text/UI. Fallback faces are metric-matched Arial (size-adjust + overrides) so the

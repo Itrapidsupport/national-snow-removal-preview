@@ -2,6 +2,7 @@ import A from '../components/A'
 import PageHero from '../components/PageHero'
 import CallBand from '../components/CallBand'
 import { L } from '../components/Lines'
+import GtaMap from '../components/GtaMap'
 import Conditions from '../components/Weather'
 import { Idx, PhotoDrift, Reveal } from '../components/Blocks'
 import { SERVICES, type ServiceRoute } from '../data/services'
@@ -25,11 +26,12 @@ export default function ServicePage({ route }: { route: ServiceRoute }) {
       <PageHero title={svc.h1(city)} lede={<p className="m-0">{svc.lede(city)}</p>} img={svc.img} alt={ALT[svc.img]} position="50% 60%"
         kicker={<A to="/services" className="ul">Services</A>}>
         <div className="fade mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-          <A to="/request-a-quote" className="btn">Request a free quote</A>
+          <A to={`/request-a-quote/?city=${city}&type=${svc.kind==='commercial'?'Commercial':svc.kind==='residential'?'Residential':''}#quote-form`} className="btn">Request a free quote</A>
           <a href="tel:+18887078484" className="font-[600] tabular-nums text-white"><span className="ul ul-on">or call 1 (888) 707-8484</span></a>
         </div>
       </PageHero>
 
+      <GtaMap key={city} mini={city} />
       <Conditions only={city} n="01" />
 
       <section className="wrap py-24 md:py-32" data-rv>

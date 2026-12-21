@@ -1,6 +1,6 @@
 import { useRef, useState, type ReactNode } from 'react'
 
-export type Field = { name: string; label: string; type?: 'text' | 'email' | 'tel' | 'select' | 'textarea'; required?: boolean; options?: string[]; autoComplete?: string; half?: boolean; hint?: string }
+export type Field = { name: string; label: string; type?: 'text' | 'email' | 'tel' | 'select' | 'textarea'; required?: boolean; options?: string[]; autoComplete?: string; half?: boolean; hint?: string; initial?: string }
 
 /**
  * Accessible form that never submits anywhere (design preview). Inline errors, aria-invalid, focus moves to the
@@ -34,8 +34,8 @@ export default function PreviewForm({ fields, submit, done, children }: { fields
           <div key={x.name} className={`field ${x.half ? 'col-span-2 sm:col-span-1' : 'col-span-2'}`}>
             <label htmlFor={id}>{x.label}{x.required ? '' : <span className="font-normal text-mute"> (optional)</span>}</label>
             {x.type === 'select' ? (
-              <select {...common} defaultValue=""><option value="" disabled>Choose one</option>{x.options!.map((o) => <option key={o}>{o}</option>)}</select>
-            ) : x.type === 'textarea' ? <textarea {...common} /> : <input {...common} type={x.type ?? 'text'} />}
+              <select {...common} defaultValue={x.initial || ""}><option value="" disabled>Choose one</option>{x.options!.map((o) => <option key={o}>{o}</option>)}</select>
+            ) : x.type === 'textarea' ? <textarea {...common} defaultValue={x.initial} /> : <input {...common} type={x.type ?? 'text'} />}
             {x.hint && !err ? <p id={id + '-h'} className="mt-1 text-[0.875rem] text-mute">{x.hint}</p> : null}
             {err ? <p id={id + '-e'} className="err">{err}</p> : null}
           </div>

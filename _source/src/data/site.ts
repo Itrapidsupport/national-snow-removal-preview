@@ -97,9 +97,9 @@ export const CITIES = [
   { name: 'Mississauga', lat: 43.589, lng: -79.6441, kind: 'res' as const },
   { name: 'Caledon', lat: 43.8668, lng: -79.8586, kind: 'res' as const },
   { name: 'Toronto', lat: 43.6532, lng: -79.3832, kind: 'com' as const },
-  { name: 'Etobicoke', lat: 43.6205, lng: -79.5132, kind: 'com' as const },
+  { name: 'Etobicoke', lat: 43.64356, lng: -79.56563, kind: 'com' as const },
   { name: 'Vaughan', lat: 43.8361, lng: -79.4983, kind: 'com' as const },
-  { name: 'Woodbridge', lat: 43.7834, lng: -79.5996, kind: 'com' as const },
+  { name: 'Woodbridge', lat: 43.7849, lng: -79.59239, kind: 'com' as const },
   { name: 'North York', lat: 43.7615, lng: -79.4111, kind: 'com' as const },
-]
+] as const
 export const HQ = { lat: 43.762, lng: -79.676 } // 30 Intermodal Dr, Brampton: approximate pin near the CN Brampton Intermodal Terminal (confirm, see notes)
