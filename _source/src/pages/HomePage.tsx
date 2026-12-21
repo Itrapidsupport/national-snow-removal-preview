@@ -25,7 +25,7 @@ export default function HomePage() {
       <section className="night hero hero-rise relative isolate flex min-h-[100svh] flex-col overflow-hidden">
         <HeroFilm position="50% 50%" />
         <div className="hero-scrim" aria-hidden="true" />
-        <div className="wrap relative mt-auto pb-10 pt-36 md:pb-14">
+        <div className="wrap relative mt-auto pb-10 pt-36 md:pb-14 md:pt-48">
           <p className="meta fade mb-6 inline-flex items-center gap-3 text-white/90"><span className="inline-block h-2 w-2 rounded-full bg-beacon" aria-hidden="true" />Now booking winter {SITE.season}, residential and commercial</p>
           <h1 className="d1 hero-h1 max-w-[13ch]">
             <L i={0}>When it snows</L> <L i={1}>overnight, we're</L> <L i={2}>already <span className="text-[#7cc4ea]">out.</span></L>

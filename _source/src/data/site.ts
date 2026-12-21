@@ -24,6 +24,9 @@ export const SITE = {
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=30+Intermodal+Drive+Unit+8+Brampton+ON+L6T+5K1',
 }
 
+/** Snow Log crew/office app for NSR (header account icon). */
+export const CREW_APP = 'https://itrapidsupport.github.io/snow-log-apps/national-snow-removal-pro/'
+
 export type NavItem = { label: string; to: string; children?: { label: string; to: string }[] }
 export const NAV: NavItem[] = [
   {

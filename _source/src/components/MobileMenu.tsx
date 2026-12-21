@@ -1,15 +1,18 @@
 import { useEffect, useRef } from 'react'
-import A from './A'
-import { NAV, SITE } from '../data/site'
+import { useLocation } from 'react-router-dom'
+import A, { href } from './A'
+import { CREW_APP, NAV, SITE } from '../data/site'
 
-/** Full-screen opaque menu: focus trap, Escape closes, scroll lock, main/footer inert while open. */
+/** Navy menu sheet (full screen on phones, left panel from tablet up): focus trap, Escape/backdrop close, scroll lock, main/footer inert. */
 export default function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
   const ref = useRef<HTMLDivElement>(null)
+  const { pathname } = useLocation()
+  const here = (to: string) => (to === '/' ? pathname === '/' : href(pathname).startsWith(href(to)))
   useEffect(() => {
     if (!open) return
     const el = ref.current!
     const prev = document.activeElement as HTMLElement | null
-    const others = [document.getElementById('main'), document.querySelector('footer')].filter(Boolean) as HTMLElement[]
+    const others = [document.getElementById('main'), document.querySelector('footer'), document.querySelector('.nh-panel')].filter(Boolean) as HTMLElement[]
     others.forEach((o) => o.setAttribute('inert', ''))
     document.documentElement.style.overflow = 'hidden'
     window.__lenis?.stop()
@@ -33,31 +36,42 @@ export default function MobileMenu({ open, onClose }: { open: boolean; onClose: 
     }
   }, [open, onClose])
   if (!open) return null
+  const cur = (to: string) => (here(to) ? 'page' as const : undefined)
   return (
-    <div id="mobile-menu" ref={ref} role="dialog" aria-modal="true" aria-label="Menu" className="night fixed inset-0 z-50 flex flex-col overflow-y-auto bg-asphalt">
-      <div className="wrap flex h-[var(--n-header-h)] shrink-0 items-center justify-end">
-        <button type="button" onClick={onClose} className="-mr-2 h-11 px-2 text-[0.95rem] font-[600]">Close</button>
-      </div>
-      <nav aria-label="Mobile" className="wrap flex-1 pb-10">
-        <ul>
-          <li className="border-b border-white/15"><A to="/" className="d3 block py-3">Home</A></li>
-          {NAV.map((n) => (
-            <li key={n.to} className="border-b border-white/15 py-3">
-              <A to={n.to} className="d3 block">{n.label}</A>
-              {n.children ? (
-                <ul className="mt-2 grid grid-cols-2 gap-x-4">
-                  {n.children.map((c) => <li key={c.to}><A to={c.to} className="block py-2 text-white/75">{c.label}</A></li>)}
-                </ul>
-              ) : null}
-            </li>
-          ))}
-          <li className="border-b border-white/15"><A to="/client-hub" className="block py-4 text-white/75">Client hub login</A></li>
-        </ul>
-        <div className="mt-8 flex flex-col gap-3">
-          <A to="/request-a-quote" className="btn">Request a quote</A>
-          <a href={SITE.phoneHref} className="btn btn-light tabular-nums">Call {SITE.phone}</a>
+    <div className="nm-wrap">
+      <div className="nm-backdrop" aria-hidden="true" onClick={onClose} />
+      <div id="mobile-menu" ref={ref} role="dialog" aria-modal="true" aria-label="Menu" className="night nm">
+        <div className="nm-head">
+          <button type="button" onClick={onClose} className="nm-close" aria-label="Close menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
+            <span>Close</span>
+          </button>
         </div>
-      </nav>
+        <nav aria-label="Main" className="nm-nav">
+          <ul>
+            <li className="nm-item"><A to="/" className="nm-link" aria-current={cur('/')}>Home</A></li>
+            {NAV.map((n) => (
+              <li key={n.to} className="nm-item">
+                <A to={n.to} className="nm-link" aria-current={n.children ? undefined : cur(n.to)}>{n.label}</A>
+                {n.children ? (
+                  <ul className="nm-sub">
+                    {n.children.map((c) => <li key={c.to}><A to={c.to} className="nm-sublink" aria-current={cur(c.to)}>{c.label}</A></li>)}
+                  </ul>
+                ) : null}
+              </li>
+            ))}
+            <li className="nm-item"><A to="/client-hub" className="nm-sublink nm-small">Client hub login</A></li>
+            <li className="nm-item"><a href={CREW_APP} className="nm-sublink nm-small">Crew and office sign-in</a></li>
+          </ul>
+          <div className="nm-ctas">
+            <A to="/request-a-quote" className="nh-btn nh-quote">Request a Quote</A>
+            <a href={SITE.phoneHref} className="nh-btn nh-phone">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z" /></svg>
+              <span className="tabular-nums">Call {SITE.phone}</span>
+            </a>
+          </div>
+        </nav>
+      </div>
     </div>
   )
 }

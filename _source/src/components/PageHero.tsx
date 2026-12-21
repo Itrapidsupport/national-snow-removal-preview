@@ -20,7 +20,7 @@ export default function PageHero({ title, lede, img, alt = '', position, kicker,
           <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(27,33,37,.62)_0%,rgba(27,33,37,.15)_26%,rgba(27,33,37,.55)_52%,rgba(27,33,37,.94)_100%)] md:bg-[linear-gradient(90deg,rgba(27,33,37,.85)_0%,rgba(27,33,37,.55)_45%,rgba(27,33,37,.1)_75%),linear-gradient(0deg,rgba(27,33,37,.8)_0%,rgba(27,33,37,0)_50%)]" />
         </>
       ) : null}
-      <div className={`wrap ${img ? (short ? 'mt-auto pt-36 pb-10 md:pt-44 md:pb-14' : 'pt-[max(11rem,calc(78svh-30rem))] pb-12 md:pt-44 md:pb-16') : 'pt-40 pb-16 md:pt-48 md:pb-20'}`}>
+      <div className={`wrap ${img ? (short ? 'mt-auto pt-36 pb-10 md:pt-52 md:pb-14' : 'pt-[max(11rem,calc(78svh-30rem))] pb-12 md:pt-52 md:pb-16') : 'pt-40 pb-16 md:pt-56 md:pb-20'}`}>
         {kicker ? <div className="meta fade mb-5 text-white/75">{kicker}</div> : null}
         <h1 className="d1 max-w-[16ch]">{lines.map((l, i) => <span key={i}><L i={i}>{l}</L>{i < lines.length - 1 ? ' ' : ''}</span>)}</h1>
         {lede ? <div className="lede mt-8 text-white/85">{lede}</div> : null}

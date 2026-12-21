@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import './v3.css';
 @import './interactive.css';
+@import './header.css';
 
 /* Self-hosted, Latin-subset variable fonts. General Sans (Fontshare/ITF, free commercial) for display,
    Inter Tight (OFL) for text/UI. Fallback faces are metric-matched Arial (size-adjust + overrides) so the
@@ -24,7 +25,6 @@
   --n-blue-ink: #145b82;
   --n-beacon: #f0a020;
   --n-mute: #56626a;
-  --n-header-h: 76px;
   --n-ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
