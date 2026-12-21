@@ -119,13 +119,11 @@ export default function GtaMap({ mini, n = '01' }: { mini?: City; n?: string }) 
                   minLength={3}
                   aria-label="Canadian postal code or address and city"
                   placeholder="Postal code or address and city"
-                  aria-describedby="map-privacy"
                 />
                 <button className="btn" disabled={busy}>
                   Check
                 </button>
               </div>
-              <p id="map-privacy">Street searches use OpenStreetMap. For privacy, use a GTA postal code.</p>
             </form>
           ) : (
             <A className="ul ul-on" to="/service-areas">
@@ -211,7 +209,7 @@ export default function GtaMap({ mini, n = '01' }: { mini?: City; n?: string }) 
                 )
               ) : layer === 'Live radar' && !failed ? (
                 <>
-                  Latest precipitation · snow and rain · <a href="https://www.rainviewer.com/">RainViewer</a>
+                  Latest precipitation · snow and rain
                 </>
               ) : (
                 <>
@@ -287,7 +285,7 @@ export default function GtaMap({ mini, n = '01' }: { mini?: City; n?: string }) 
                         <dd>{cm(nextDay(local))}</dd>
                       </div>
                     </dl>
-                    <p className="meta">Open-Meteo · {stamp(wx.at)}</p>
+                    <p className="meta">Live forecast · {stamp(wx.at)}</p>
                   </>
                 ) : (
                   <p>{wx === undefined ? 'Checking forecast…' : 'Local forecast unavailable'}</p>

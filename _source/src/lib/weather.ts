@@ -158,7 +158,7 @@ export function when(t: string, at: number): string {
   const day = new Intl.DateTimeFormat('en-CA', { weekday: 'long', timeZone: 'UTC' }).format(new Date(d + 'T12:00:00Z'))
   return `${day} around ${hour}`
 }
-export const SOURCE = (w: Wx) => (w.alerts ? 'Open-Meteo forecast and Environment Canada alerts' : 'Open-Meteo forecast')
+export const SOURCE = (w: Wx) => (w.alerts ? 'Live forecast and weather alerts' : 'Live forecast')
 
 export function headline(w: Wx): { title: string; line: string; alert: string | null } {
   const top = [...w.cities].sort((a, b) => b.next48 - a.next48)[0]

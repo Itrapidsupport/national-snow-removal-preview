@@ -113,11 +113,7 @@ export default function Atlas({ view, mini, layer, wx, pick, hover, hot, fallbac
           zoom: 9,
           minZoom: 4,
           maxZoom: 15,
-          attributionControl: {
-            compact: true,
-            customAttribution:
-              '<a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>',
-          },
+          attributionControl: { compact: true },
           cooperativeGestures: true,
           dragRotate: false,
           touchPitch: false,
@@ -437,7 +433,7 @@ export default function Atlas({ view, mini, layer, wx, pick, hover, hot, fallbac
       ) : null}
       {layer === 'Live radar' ? (
         <span className="radar-stamp" role="status">
-          RainViewer · {radar}
+          Live radar · {radar}
         </span>
       ) : null}
     </>

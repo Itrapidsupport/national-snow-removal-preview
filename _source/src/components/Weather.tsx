@@ -28,7 +28,7 @@ export function StormBar({ className = '', link = false }: { className?: string;
           <p className="m-0 line-clamp-2 min-w-0 flex-1 basis-full text-[0.95rem] text-white/90 md:line-clamp-none md:basis-0">Crews on standby 24/7 through the winter<span className="mx-2.5 text-white/35" aria-hidden="true">/</span>Dispatch {SITE.phone}</p>
         )}
         <p className="m-0 min-h-[1.3em] w-full shrink-0 text-[0.8125rem] text-white/70 md:w-auto">
-          {wx ? <>Updated {stamp(wx.at)}, Open-Meteo{wx.alerts ? ' and Environment Canada' : ''}{link ? <a href="#conditions" className="ml-3 hidden font-[600] text-white lg:inline"><span className="ul ul-on">48-hour forecast</span></a> : null}</> : null}
+          {wx ? <>Updated {stamp(wx.at)}{link ? <a href="#conditions" className="ml-3 hidden font-[600] text-white lg:inline"><span className="ul ul-on">48-hour forecast</span></a> : null}</> : null}
         </p>
       </div>
     </div>
@@ -100,9 +100,9 @@ export default function Conditions({ only, n }: { only?: string; n?: string }) {
           <h2 id="wx-h" className="d3 mt-4 min-h-[2.2em]">{h ? h.title : only ? `${only}, right now` : 'Peel Region, right now'}</h2>
           <p className="lede mt-5 min-h-[3.1em] text-white/80">{h ? h.line : 'Crews stay on standby all winter, day and night.'}</p>
           {wx && wx.alerts && wx.alerts.length > 0 ? (
-            <ul className="mt-6 space-y-2">{wx.alerts.slice(0, 3).map((a) => <li key={a.name} className="wx-alert"><span className="font-[650]">Environment Canada:</span> {a.name}</li>)}</ul>
+            <ul className="mt-6 space-y-2">{wx.alerts.slice(0, 3).map((a) => <li key={a.name} className="wx-alert"><span className="font-[650]">Weather alert:</span> {a.name}</li>)}</ul>
           ) : null}
-          <p className="meta mt-8 min-h-[2.6em] text-white/55">{wx ? <>Slide the chart for hourly conditions. Updated {stamp(wx.at)}. {SOURCE(wx)}. Forecasts change; this is not a service guarantee.</> : 'Open-Meteo forecast and Environment Canada alerts'}</p>
+          <p className="meta mt-8 min-h-[2.6em] text-white/55">{wx ? <>Slide the chart for hourly conditions. Updated {stamp(wx.at)}. {SOURCE(wx)}. Forecasts change; this is not a service guarantee.</> : 'Live forecast and weather alerts'}</p>
         </div>
         <ol className="wx-list col-span-12 lg:col-span-8">
           {cities ? cities.map((c) => <Row key={c.name} c={c} max={max} />) : names.map((x) => <RowSkeleton key={x} name={x} />)}
