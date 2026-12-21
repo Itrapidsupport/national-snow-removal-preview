@@ -571,8 +571,8 @@
 }
 .shift .storm-scrim {
   background:
-    linear-gradient(0deg, rgba(19, 24, 27, 0.96), rgba(19, 24, 27, 0.6) 60%, rgba(19, 24, 27, 0.16)),
-    linear-gradient(90deg, rgba(19, 24, 27, 0.29), transparent);
+    linear-gradient(0deg, rgba(9, 35, 54, 0.96), rgba(9, 35, 54, 0.6) 60%, rgba(9, 35, 54, 0.16)),
+    linear-gradient(90deg, rgba(9, 35, 54, 0.29), transparent);
 }
 .viewport .place:not(:disabled):focus-visible {
   outline: 2px solid #f0a020;

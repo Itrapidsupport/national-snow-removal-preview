@@ -1,7 +1,7 @@
 // Service x city pages. Same slugs as nationalsnowremoval.ca. Copy rewritten from the live pages (harvest/*.md);
 // every claim below appears on the live site (24/7 standby, GPS-tracked equipment, real-time dispatch, 500+ homes, since 2010).
 
-export type ServiceKind = 'commercial' | 'residential' | 'ice' | 'relocation'
+export type ServiceKind = 'commercial' | 'residential' | 'ice' | 'sidewalks' | 'relocation'
 export type City = 'Brampton' | 'Mississauga' | 'Caledon'
 
 export type ServiceDef = {
@@ -90,6 +90,29 @@ export const SERVICES: ServiceDef[] = [
     ],
     who: ['Retail centres, offices, warehouses and industrial complexes', 'Homes, condominiums and apartment complexes', 'Parks, community walkways and municipal properties', 'Parking lots and driveways'],
     slug: cityPath('ice-management-services-in'),
+    cities: ['Brampton', 'Mississauga', 'Caledon'],
+  },
+  {
+    kind: 'sidewalks',
+    name: 'Sidewalks & walkways',
+    short: 'Sidewalks, walkways, stairs and entrances, cleared and salted.',
+    img: 'shovel',
+    img2: 'salter',
+    serviceType: 'Sidewalk and walkway snow clearing',
+    h1: (c) => `Sidewalk and walkway clearing in ${c}`,
+    lede: (c) => `Public sidewalks, front walks, stairs and entrances in ${c}, cleared and salted after every snowfall. Sidewalk machines for long frontages, hand shovels where a machine does not fit.`,
+    plan: {
+      title: 'The places people walk',
+      body: 'Most slips happen on the short stretch between the car and the door. We clear the sidewalk out front, the walkway to the entrance and the stairs, then treat them with salt or the Meltco Premium de-icer so they stay safe after the crew leaves.',
+    },
+    included: [
+      { t: 'Public sidewalks', b: 'The municipal sidewalk along your frontage, cleared so neighbours, kids and delivery drivers can get past.' },
+      { t: 'Walkways and paths', b: 'Front walks, side paths and the routes between buildings on commercial sites.' },
+      { t: 'Stairs and entrances', b: 'Cleared by hand and treated on every visit, because steps are where people fall.' },
+      { t: 'Salting and de-icing', b: 'Rock salt by default, or the eco-friendly Meltco Premium de-icer for pets, kids and pavers.' },
+    ],
+    who: ['Homes and townhomes', 'Retail plazas and storefronts', 'Condominium and apartment walkways', 'Offices, medical and professional buildings'],
+    slug: cityPath('sidewalk-snow-clearing-services-in'),
     cities: ['Brampton', 'Mississauga', 'Caledon'],
   },
   {

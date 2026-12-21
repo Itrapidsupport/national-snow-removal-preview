@@ -12,7 +12,7 @@ export default function Services() {
       <section className="bg-white py-24 md:py-32" aria-labelledby="svc-h" data-rv>
         <div className="wrap">
           <Idx n="01">What we do</Idx>
-          <h2 id="svc-h" className="d2 mt-8 max-w-[16ch]"><L>Four ways we keep a property open</L></h2>
+          <h2 id="svc-h" className="d2 mt-8 max-w-[16ch]"><L>Five ways we keep a property open</L></h2>
           <div className="mt-14"><ServiceCards /></div>
         </div>
       </section>

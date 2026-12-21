@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import Header from './Header'
-import Footer from './Footer'
+import Footer, { ClientStrip } from './Footer'
 import Seo from '../lib/Seo'
 import { SmoothScroll } from '../motion/SmoothScroll'
 import { useMotionScan } from '../motion/scan'
@@ -25,6 +25,7 @@ export default function Layout() {
       <main id="main" tabIndex={-1} className="outline-none">
         <Outlet />
       </main>
+      <ClientStrip />
       <Footer />
     </SmoothScroll>
   )

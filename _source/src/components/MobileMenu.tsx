@@ -3,7 +3,8 @@ import { useLocation } from 'react-router-dom'
 import A, { href } from './A'
 import { CREW_APP, NAV, SITE } from '../data/site'
 
-/** Navy menu sheet (full screen on phones, left panel from tablet up): focus trap, Escape/backdrop close, scroll lock, main/footer inert. */
+/** Blue menu sheet (full screen on phones, left panel on tablets; desktop uses the inline menu): focus trap, Escape/backdrop
+ *  close, scroll lock, main/footer inert. */
 export default function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
   const ref = useRef<HTMLDivElement>(null)
   const { pathname } = useLocation()
@@ -40,7 +41,7 @@ export default function MobileMenu({ open, onClose }: { open: boolean; onClose: 
   return (
     <div className="nm-wrap">
       <div className="nm-backdrop" aria-hidden="true" onClick={onClose} />
-      <div id="mobile-menu" ref={ref} role="dialog" aria-modal="true" aria-label="Menu" className="night nm">
+      <div id="mobile-menu" ref={ref} role="dialog" aria-modal="true" aria-label="Menu" className="nm">
         <div className="nm-head">
           <button type="button" onClick={onClose} className="nm-close" aria-label="Close menu">
             <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
@@ -51,16 +52,21 @@ export default function MobileMenu({ open, onClose }: { open: boolean; onClose: 
           <ul>
             <li className="nm-item"><A to="/" className="nm-link" aria-current={cur('/')}>Home</A></li>
             {NAV.map((n) => (
-              <li key={n.to} className="nm-item">
-                <A to={n.to} className="nm-link" aria-current={n.children ? undefined : cur(n.to)}>{n.label}</A>
+              <li key={n.label} className="nm-item">
+                {n.external ? <a href={n.to} className="nm-link" rel="noopener">{n.label}</a> : <A to={n.to} className="nm-link" aria-current={n.children ? undefined : cur(n.to)}>{n.label}</A>}
                 {n.children ? (
                   <ul className="nm-sub">
-                    {n.children.map((c) => <li key={c.to}><A to={c.to} className="nm-sublink" aria-current={cur(c.to)}>{c.label}</A></li>)}
+                    {n.children.map((c) => (
+                      <li key={c.to} className={c.sub ? 'contents' : undefined}>
+                        <A to={c.to} className="nm-sublink" aria-current={cur(c.to)}>{c.label}{c.note ? <small>{c.note}</small> : null}</A>
+                        {c.sub ? <div className="nm-faq">{c.sub.map((s) => <A key={s.to} to={s.to}>{s.label}</A>)}</div> : null}
+                      </li>
+                    ))}
                   </ul>
                 ) : null}
               </li>
             ))}
-            <li className="nm-item"><A to="/client-hub" className="nm-sublink nm-small">Client hub login</A></li>
+            <li className="nm-item"><A to="/contact-us" className="nm-sublink nm-small">Contact us</A></li>
             <li className="nm-item"><a href={CREW_APP} className="nm-sublink nm-small">Crew and office sign-in</a></li>
           </ul>
           <div className="nm-ctas">

@@ -5,12 +5,13 @@ import { LOCATIONS, residential, cm, nextDay, deg, stamp, useWeather, type Area 
 import { prefersReduced } from '../motion/env'
 import { asset } from '../lib/env'
 import { SERVICES, type City } from '../data/services'
+import { AREAS, areaPath } from '../data/nsr'
 import A from './A'
 import { L } from './Lines'
 import { Idx } from './Blocks'
 
 const modes: Layer[] = ['Coverage', '24 h snow', 'Live radar']
-export default function GtaMap({ mini, n = '01' }: { mini?: City; n?: string }) {
+export default function GtaMap({ mini, n = '01', count }: { mini?: Area; n?: string; count?: number }) {
   const wx = useWeather()
   const [view, setView] = useState<View>({ area: mini })
   const [hot, hover] = useState('')
@@ -96,7 +97,7 @@ export default function GtaMap({ mini, n = '01' }: { mini?: City; n?: string }) 
     <section
       id="coverage"
       tabIndex={-1}
-      className={`night coverage ${mini ? 'local-map' : ''}`}
+      className={`coverage ${mini ? 'local-map' : ''}`}
       data-rv
       aria-labelledby="coverage-title"
     >
@@ -213,10 +214,17 @@ export default function GtaMap({ mini, n = '01' }: { mini?: City; n?: string }) 
                 </>
               ) : (
                 <>
-                  <span>
-                    <i />
-                    Homes &amp; commercial
-                  </span>
+                  {mini ? (
+                    <span>
+                      <i className="dot" />
+                      Approximate property locations
+                    </span>
+                  ) : (
+                    <span>
+                      <i />
+                      Homes &amp; commercial
+                    </span>
+                  )}
                   {!mini && (
                     <span>
                       <i className="com" />
@@ -290,9 +298,15 @@ export default function GtaMap({ mini, n = '01' }: { mini?: City; n?: string }) 
                 ) : (
                   <p>{wx === undefined ? 'Checking forecast…' : 'Local forecast unavailable'}</p>
                 )}
+                {mini && count ? (
+                  <p className="area-count"><span className="area-count-n tabular-nums">{count}+</span> properties serviced in {mini}<br /><span className="meta">Each dot is placed by neighbourhood, never at a client's address.</span></p>
+                ) : null}
+                {!mini && AREAS.some((a) => a.name === area) ? (
+                  <A className="ul ul-on area-page-link" to={areaPath(AREAS.find((a) => a.name === area)!.id)}>{area} service area page</A>
+                ) : null}
                 {!note && (
                   <>
-                    <p>{home ? 'Homes and commercial properties' : 'Commercial properties only'}</p>
+                    <p>{home ? 'Homes and commercial properties' : AREAS.find((a) => a.name === area)?.coming ? `Commercial now. ${AREAS.find((a) => a.name === area)!.coming}` : 'Commercial properties only'}</p>
                     {home ? (
                       <div className="area-services">
                         {SERVICES.map((s) => (

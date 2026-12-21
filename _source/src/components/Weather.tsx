@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { cm, deg, headline, SOURCE, stamp, ticker, useWeather, WX_CITIES, type CityWx, type Wx } from '../lib/weather'
 import { SITE } from '../data/site'
+import { SkyIcon, sky } from './Header'
 
 const TONE: Record<Wx['state'], string> = { clear: 'Clear', coming: 'Snow coming', active: 'Storm active', warning: 'Weather alert' }
 
@@ -58,9 +59,9 @@ function Row({ c, max }: { c: CityWx; max: number }) {
   return (
     <li className="wx-row">
       <div>
-        <h3 className="h3 m-0">{c.name}</h3>
+        <h3 className="h3 m-0 wx-city"><SkyIcon icon={sky(c.code).icon} className="wx-ico" /><span>{c.name}</span><span className="wx-sky">{sky(c.code).label}</span></h3>
         <p className="wx-temp">{deg(c.temp).replace('\u00b0C', '')}<span className="wx-unit">{'\u00b0C'}</span></p>
-        <p className="m-0 min-h-[3.1em] text-[0.95rem] text-white/70">Feels like {deg(c.feels)}<span className="mx-2 text-white/30" aria-hidden="true">/</span>Wind {Math.round(c.wind)} km/h{c.gust >= 40 ? `, gusts ${Math.round(c.gust)}` : ''}</p>
+        <p className="m-0 min-h-[3.1em] text-[0.95rem] text-mute">Feels like {deg(c.feels)}<span className="mx-2 text-line" aria-hidden="true">/</span>Wind {Math.round(c.wind)} km/h{c.gust >= 40 ? `, gusts ${Math.round(c.gust)}` : ''}</p>
       </div>
       <dl className="wx-figs">
         <div><dt>Last 24 h</dt><dd>{cm(c.last24)}</dd></div>
@@ -73,8 +74,8 @@ function Row({ c, max }: { c: CityWx; max: number }) {
 function RowSkeleton({ name }: { name: string }) {
   return (
     <li className="wx-row" aria-hidden="true">
-      <div><h3 className="h3 m-0">{name}</h3><p className="wx-temp text-white/25">{'\u2013\u2013\u00b0C'}</p><p className="m-0 min-h-[3.1em] text-[0.95rem] text-white/40">Reading the forecast</p></div>
-      <dl className="wx-figs"><div><dt>Last 24 h</dt><dd className="text-white/25">{'\u2013'}</dd></div><div><dt>Next 48 h</dt><dd className="text-white/25">{'\u2013'}</dd></div></dl>
+      <div><h3 className="h3 m-0">{name}</h3><p className="wx-temp text-salt">{'\u2013\u2013\u00b0C'}</p><p className="m-0 min-h-[3.1em] text-[0.95rem] text-mute">Reading the forecast</p></div>
+      <dl className="wx-figs"><div><dt>Last 24 h</dt><dd className="text-salt">{'\u2013'}</dd></div><div><dt>Next 48 h</dt><dd className="text-salt">{'\u2013'}</dd></div></dl>
       <div className="wx-tl"><div className="wx-bars">{Array.from({ length: 48 }, (_, i) => <span key={i} className="b" />)}</div><div className="wx-axis"><span>Now</span><span>+12 h</span><span>+24 h</span><span>+36 h</span><span>+48 h</span></div></div>
     </li>
   )
@@ -92,17 +93,17 @@ export default function Conditions({ only, n }: { only?: string; n?: string }) {
   const max = wx ? Math.max(1.5, ...wx.cities.flatMap((c) => c.hours.map((h) => h.cm))) : 1.5
   const h = wx ? only && cities?.length ? { title:`${only}, right now`, line:`${cm(cities[0].next48)} of snow forecast in the next 48 hours.` } : headline(wx) : null
   return (
-    <section id="conditions" className="night wx" aria-labelledby="wx-h" data-rv>
+    <section id="conditions" className="wx" aria-labelledby="wx-h" data-rv>
       <div className="wrap grid12 gap-y-12 py-20 md:py-28">
         <div className="col-span-12 lg:col-span-4">
           <p className="idx"><span>{n ?? '01'}</span>Live conditions</p>
-          <p className="meta mt-8 inline-flex items-center gap-2.5 text-white"><Dot state={wx?.state} />{wx ? TONE[wx.state] : 'Peel Region'}</p>
+          <p className="meta mt-8 inline-flex items-center gap-2.5 text-asphalt"><Dot state={wx?.state} />{wx ? TONE[wx.state] : 'Peel Region'}</p>
           <h2 id="wx-h" className="d3 mt-4 min-h-[2.2em]">{h ? h.title : only ? `${only}, right now` : 'Peel Region, right now'}</h2>
-          <p className="lede mt-5 min-h-[3.1em] text-white/80">{h ? h.line : 'Crews stay on standby all winter, day and night.'}</p>
+          <p className="lede mt-5 min-h-[3.1em] text-mute">{h ? h.line : 'Crews stay on standby all winter, day and night.'}</p>
           {wx && wx.alerts && wx.alerts.length > 0 ? (
             <ul className="mt-6 space-y-2">{wx.alerts.slice(0, 3).map((a) => <li key={a.name} className="wx-alert"><span className="font-[650]">Weather alert:</span> {a.name}</li>)}</ul>
           ) : null}
-          <p className="meta mt-8 min-h-[2.6em] text-white/55">{wx ? <>Slide the chart for hourly conditions. Updated {stamp(wx.at)}. {SOURCE(wx)}. Forecasts change; this is not a service guarantee.</> : 'Live forecast and weather alerts'}</p>
+          <p className="meta mt-8 min-h-[2.6em] text-mute">{wx ? <>Slide the chart for hourly conditions. Updated {stamp(wx.at)}. {SOURCE(wx)}. Forecasts change; this is not a service guarantee.</> : 'Live forecast and weather alerts'}</p>
         </div>
         <ol className="wx-list col-span-12 lg:col-span-8">
           {cities ? cities.map((c) => <Row key={c.name} c={c} max={max} />) : names.map((x) => <RowSkeleton key={x} name={x} />)}

@@ -127,8 +127,8 @@ const Stars = () => (
 export function Reviews({ n = '08' }: { n?: string }) {
   const [lead, ...rest] = REVIEWS
   return (
-    <section className="night reviews" aria-labelledby="rev-h" data-rv>
-      <div className="reviews-lead">
+    <section className="reviews" aria-labelledby="rev-h" data-rv>
+      <div className="reviews-lead night">
         <Img id="shovel" alt="A crew member clearing snow by hand beside parked cars" sizes="100vw" position="50% 40%" par className="absolute inset-0 h-full w-full" />
         <div className="reviews-scrim" aria-hidden="true" />
         <div className="wrap relative py-24 md:py-36">
@@ -147,8 +147,8 @@ export function Reviews({ n = '08' }: { n?: string }) {
             <li key={r.name}>
               <figure className="m-0 flex h-full flex-col">
                 <Stars />
-                <blockquote className="m-0 mt-5 text-[1.125rem] leading-[1.5] text-white/90">{'\u201c'}{r.text}{'\u201d'}</blockquote>
-                <figcaption className="mt-auto pt-6 text-[0.9375rem] text-white/65"><span className="font-[650] text-white">{r.name}</span><br />{r.when}, on Google</figcaption>
+                <blockquote className="m-0 mt-5 text-[1.125rem] leading-[1.5]">{'\u201c'}{r.text}{'\u201d'}</blockquote>
+                <figcaption className="mt-auto pt-6 text-[0.9375rem] text-mute"><span className="font-[650] text-asphalt">{r.name}</span><br />{r.when}, on Google</figcaption>
               </figure>
             </li>
           ))}

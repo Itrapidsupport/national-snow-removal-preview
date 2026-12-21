@@ -5,6 +5,7 @@ import Services from './pages/Services'
 import ServicePage from './pages/ServicePage'
 import About from './pages/About'
 import Areas from './pages/Areas'
+import AreaPage from './pages/AreaPage'
 import Faq from './pages/Faq'
 import Products from './pages/Products'
 import Contact from './pages/Contact'
@@ -14,8 +15,9 @@ import Crew from './pages/Crew'
 import { Privacy, Terms } from './pages/Legal'
 import NotFound from './pages/NotFound'
 import { SERVICE_ROUTES } from './data/services'
+import { AREAS, areaPath } from './data/nsr'
 
-// Same URL slugs as nationalsnowremoval.ca. Small site: every page ships prerendered; only the WebGL hero is lazy.
+// Same URL slugs as nationalsnowremoval.ca, plus the round-1 area pages. Every page ships prerendered.
 export default function App() {
   return (
     <Routes>
@@ -26,6 +28,7 @@ export default function App() {
         <Route path="about-us" element={<About />} />
         <Route path="about" element={<About />} />
         <Route path="service-areas" element={<Areas />} />
+        {AREAS.map((a) => <Route key={a.id} path={areaPath(a.id).slice(1)} element={<AreaPage area={a} />} />)}
         <Route path="ss" element={<Areas />} />
         <Route path="faq" element={<Faq />} />
         <Route path="products" element={<Products />} />

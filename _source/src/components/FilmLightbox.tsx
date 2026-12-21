@@ -26,11 +26,11 @@ export default function FilmLightbox() {
   }, [open])
   return (
     <>
-      <button ref={btn} type="button" onClick={() => setOpen(true)} className="group inline-flex min-h-[44px] items-center gap-3 text-[1.05rem] font-[600] text-white">
-        <span className="grid h-11 w-11 place-items-center rounded-full border border-white/50 transition-colors duration-300 group-hover:border-white group-hover:bg-white group-hover:text-asphalt">
+      <button ref={btn} type="button" onClick={() => setOpen(true)} className="group inline-flex min-h-[44px] items-center gap-3 text-[1.05rem] font-[600] text-blue-ink">
+        <span className="grid h-11 w-11 place-items-center rounded-full border border-blue/60 bg-white transition-colors duration-300 group-hover:border-blue group-hover:bg-blue group-hover:text-white">
           <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="currentColor" /></svg>
         </span>
-        <span>Watch the film <span className="tabular-nums text-white/70">(1:00)</span></span>
+        <span>Watch the film <span className="tabular-nums text-mute">(1:00)</span></span>
       </button>
       {open ? (
         <div ref={box} role="dialog" aria-modal="true" aria-label="National Snow Removal brand film" className="fixed inset-0 z-[60] flex items-center justify-center bg-asphalt/95 p-4 md:p-10" onClick={(e) => { if (e.target === e.currentTarget) setOpen(false) }}>

@@ -1,6 +1,7 @@
 /** Per-route SEO, used at runtime (lib/Seo.tsx) and at build time (scripts/postbuild.mjs). Preview = noindex. */
 import { FAQ, SITE, CITIES } from './site'
 import { SERVICE_ROUTES } from './services'
+import { AREAS, areaPath } from './nsr'
 
 export type SeoEntry = { path: string; title: string; description: string; jsonld?: unknown; canonicalPath?: string; image?: string }
 
@@ -21,7 +22,7 @@ const ORG = {
   foundingDate: String(SITE.since),
   address: { '@type': 'PostalAddress', streetAddress: SITE.street, addressLocality: SITE.city, addressRegion: SITE.region, postalCode: SITE.postal, addressCountry: 'CA' },
   areaServed: CITIES.map((c) => ({ '@type': 'City', name: c.name + ', Ontario' })),
-  sameAs: [SITE.social.facebook, SITE.social.instagram],
+  sameAs: [SITE.social.facebook, SITE.social.instagram, SITE.social.x, SITE.social.homestars, 'https://www.bbb.org/ca/on/brampton/profile/snow-removal-services/national-snow-removal-inc-0107-1372618'],
 }
 const graph = (...nodes: unknown[]) => ({ '@context': 'https://schema.org', '@graph': [ORG, ...nodes] })
 const crumb = (...items: [string, string][]) => ({
@@ -40,7 +41,8 @@ const services: SeoEntry[] = SERVICE_ROUTES.map(({ path, svc, city }) => page(
 ))
 
 const ABOUT_D = 'National Snow Removal has cleared snow in the GTA since 2010: 500+ homes a season in Brampton, Mississauga and Caledon, plus commercial sites across the GTA.'
-const AREAS_D = 'Residential snow removal in Brampton, Mississauga and Caledon. Commercial snow and ice management across the GTA, including Toronto, Etobicoke, Vaughan, Woodbridge and North York.'
+const AREAS_D = 'Snow removal for homes and businesses in Brampton, Mississauga and Caledon, commercial service across the GTA, and Vaughan and Etobicoke for the 2027/2028 season.'
+const areas: SeoEntry[] = AREAS.map((a) => page(areaPath(a.id), `Snow Removal in ${a.name} | National Snow Removal`, a.lede.slice(0, 158).replace(/\s+\S*$/, '') + '.', { '@type': 'Service', name: `Snow removal in ${a.name}`, serviceType: 'Snow removal', provider: { '@id': ORIGIN + '/#org' }, areaServed: { '@type': 'City', name: a.name + ', Ontario' } }, crumb(['Service areas', '/service-areas'], [a.name, areaPath(a.id)])))
 const PRIV_D = 'How National Snow Removal Inc. collects, uses and protects personal information, including client records managed through Jobber.'
 const TERMS_D = 'The terms that apply to using the National Snow Removal Inc. website, quotes and contracts.'
 
@@ -55,9 +57,10 @@ export const SEO: SeoEntry[] = [
   page('/about-us', 'About National Snow Removal | Snow Removal in the GTA Since 2010', ABOUT_D, { '@type': 'AboutPage', url: canonical('/about-us'), about: { '@id': ORIGIN + '/#org' } }, crumb(['About us', '/about-us'])),
   { ...page('/about', 'About National Snow Removal | Snow Removal in the GTA Since 2010', ABOUT_D), canonicalPath: '/about-us' },
   page('/service-areas', 'Service Areas: Brampton, Mississauga, Caledon and the GTA | National Snow Removal', AREAS_D, crumb(['Service areas', '/service-areas'])),
+  ...areas,
   { ...page('/ss', 'Service Areas: Brampton, Mississauga, Caledon and the GTA | National Snow Removal', AREAS_D), canonicalPath: '/service-areas' },
   page('/faq', 'Frequently Asked Questions | National Snow Removal',
-    'Payment plans, seasonal contracts, storm charges, emergency service, eco-friendly de-icer and the areas we cover. Answers from National Snow Removal.',
+    'Service, billing and general questions: payment plans, seasonal contracts, storm charges, emergency service, eco-friendly de-icer and the areas we cover.',
     { '@type': 'FAQPage', mainEntity: FAQ.flatMap((g) => g.items).map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })) }, crumb(['FAQ', '/faq'])),
   page('/products', 'Equipment and Products | National Snow Removal',
     'Rock salt, Meltco Premium eco-friendly de-icer, Toro snowblowers and hand shovelling: the products and equipment National Snow Removal uses on your property.',
@@ -66,7 +69,7 @@ export const SEO: SeoEntry[] = [
     'Call 1 (888) 707-8484, email info@nationalsnowremoval.ca or visit 30 Intermodal Drive, Unit 8, Brampton, Ontario L6T 5K1.',
     { '@type': 'ContactPage', url: canonical('/contact-us'), mainEntity: { '@id': ORIGIN + '/#org' } }, crumb(['Contact', '/contact-us'])),
   page('/request-a-quote', 'Request a Free Snow Removal Quote | National Snow Removal',
-    'Tell us about your property and get a free quote for residential or commercial snow removal and salting. Quotes are processed within 3 days.',
+    'Tell us about your property and get a free quote for residential or commercial snow removal and salting, sent to your email.',
     crumb(['Request a quote', '/request-a-quote'])),
   page('/client-hub', 'Client Hub Login | National Snow Removal', 'Existing clients: sign in to the client hub to manage quotes, invoices, requests and payments.', crumb(['Client hub', '/client-hub'])),
   page('/crew', 'Crew Sign-in | National Snow Removal', 'Crew and subcontractor sign-in for National Snow Removal staff.'),

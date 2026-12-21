@@ -4,13 +4,13 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 import { LOCATIONS, nextDay, deg, cm, stamp, type Area, type Wx } from '../lib/weather'
 import { loadCoverage, type Coverage, type Coords, type Match } from '../lib/coverage'
 import { prefersReduced } from '../motion/env'
-import type { City } from '../data/services'
+import dots from '../data/dots.json'
 
 export type Layer = 'Coverage' | '24 h snow' | 'Live radar'
 export type View = { area?: Area; match?: Match }
 type Props = {
   view: View
-  mini?: City
+  mini?: Area
   layer: Layer
   wx: Wx | null | undefined
   pick: (name: Area) => void
@@ -23,9 +23,9 @@ const style: StyleSpecification = {
   glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
   sources: { streets: { type: 'vector', url: 'https://tiles.openfreemap.org/planet' } },
   layers: [
-    { id: 'base', type: 'background', paint: { 'background-color': '#20292f' } },
-    { id: 'green', source: 'streets', 'source-layer': 'landcover', type: 'fill', paint: { 'fill-color': '#263238' } },
-    { id: 'water', source: 'streets', 'source-layer': 'water', type: 'fill', paint: { 'fill-color': '#0d171f' } },
+    { id: 'base', type: 'background', paint: { 'background-color': '#eef3f6' } },
+    { id: 'green', source: 'streets', 'source-layer': 'landcover', type: 'fill', paint: { 'fill-color': '#e5edf1' } },
+    { id: 'water', source: 'streets', 'source-layer': 'water', type: 'fill', paint: { 'fill-color': '#c4dcea' } },
     {
       id: 'roads',
       source: 'streets',
@@ -37,10 +37,10 @@ const style: StyleSpecification = {
           'match',
           ['get', 'class'],
           ['motorway', 'trunk'],
-          '#8998a0',
+          '#a9bcc8',
           ['primary', 'secondary'],
-          '#556670',
-          '#34424a',
+          '#c3d1da',
+          '#d8e2e8',
         ],
         'line-width': ['interpolate', ['linear'], ['zoom'], 7, 0.55, 10, 1.15, 14, 2.5],
       },
@@ -57,7 +57,7 @@ const style: StyleSpecification = {
         'symbol-placement': 'line',
         'text-size': 12,
       },
-      paint: { 'text-color': '#e6edf1', 'text-halo-width': 1.5, 'text-halo-color': '#13181b' },
+      paint: { 'text-color': '#2b4658', 'text-halo-width': 1.5, 'text-halo-color': '#ffffff' },
     },
   ],
 }
@@ -145,7 +145,7 @@ export default function Atlas({ view, mini, layer, wx, pick, hover, hot, fallbac
               type: 'fill',
               source: 'areas',
               paint: {
-                'fill-color': ['case', ['get', 'home'], '#1c74a4', '#7292a2'],
+                'fill-color': ['case', ['get', 'home'], '#1c74a4', '#6f9bb5'],
                 'fill-opacity': [
                   'case',
                   ['boolean', ['feature-state', 'hot'], false],
@@ -171,12 +171,12 @@ export default function Atlas({ view, mini, layer, wx, pick, hover, hot, fallbac
               'line-color': [
                 'case',
                 ['boolean', ['feature-state', 'hot'], false],
-                '#fff',
+                '#0f4c6e',
                 ['boolean', ['feature-state', 'selected'], false],
-                '#ffffff',
+                '#125579',
                 ['get', 'home'],
-                '#74c6f1',
-                '#b5c5ce',
+                '#1c74a4',
+                '#6f9bb5',
               ],
               'line-opacity': ['case', ['get', 'region'], 0.3, 1],
               'line-width': [
@@ -206,6 +206,11 @@ export default function Atlas({ view, mini, layer, wx, pick, hover, hot, fallbac
               const name = hit(e)
               if (name) latest.current.pick(name)
             })
+          }
+          const pts = mini ? (dots as Record<string, number[][]>)[mini] : undefined
+          if (pts?.length) {
+            m.addSource('dots', { type: 'geojson', data: { type: 'FeatureCollection', features: pts.map((c) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: c }, properties: {} })) } })
+            m.addLayer({ id: 'dots', type: 'circle', source: 'dots', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, 2.4, 11, 4, 14, 6], 'circle-color': '#1c74a4', 'circle-opacity': 0.82, 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 1 } })
           }
           setLive({ map: m, data })
           m.once('idle', () => {
@@ -273,7 +278,7 @@ export default function Atlas({ view, mini, layer, wx, pick, hover, hot, fallbac
         ? [
             'step',
             ['number', ['feature-state', 'snow'], -1],
-            '#364046',
+            '#cdd8de',
             0,
             colours[0],
             0.001,
@@ -285,7 +290,7 @@ export default function Atlas({ view, mini, layer, wx, pick, hover, hot, fallbac
             10,
             colours[4],
           ]
-        : ['case', ['get', 'home'], '#1c74a4', '#7292a2'],
+        : ['case', ['get', 'home'], '#1c74a4', '#6f9bb5'],
     )
     map.setPaintProperty('zones', 'fill-opacity', [
       'case',
@@ -297,9 +302,9 @@ export default function Atlas({ view, mini, layer, wx, pick, hover, hot, fallbac
         ? 0.72
         : layer === 'Live radar'
           ? 0.14
-          : ['case', ['boolean', ['feature-state', 'selected'], false], 0.62, ['get', 'home'], 0.43, 0.25],
+          : ['case', ['boolean', ['feature-state', 'selected'], false], mini ? 0.16 : 0.5, ['get', 'home'], 0.34, 0.22],
     ])
-  }, [live, layer])
+  }, [live, layer, mini])
   useEffect(() => {
     if (!live || layer !== 'Live radar') return
     const { map } = live

@@ -20,6 +20,9 @@ export const SITE = {
   social: {
     facebook: 'https://www.facebook.com/nationalsnowremoval',
     instagram: 'https://www.instagram.com/nationalsnowremoval/',
+    x: 'https://twitter.com/nationalsnows',
+    google: 'https://www.google.com/maps?cid=5854300621892281481',
+    homestars: 'https://homestars.com/companies/2921877-national-snow-removal',
   },
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=30+Intermodal+Drive+Unit+8+Brampton+ON+L6T+5K1',
 }
@@ -27,25 +30,50 @@ export const SITE = {
 /** Snow Log crew/office app for NSR (header account icon). */
 export const CREW_APP = 'https://itrapidsupport.github.io/snow-log-apps/national-snow-removal-pro/'
 
-export type NavItem = { label: string; to: string; children?: { label: string; to: string }[] }
+/** NSR's Jobber client hub (live site privacy policy + request form embed). */
+export const JOBBER = {
+  hub: 'https://clienthub.getjobber.com/client_hubs/2075b3ca-8735-499e-9a3f-e4c32f61a9b2/login/new',
+  request: 'https://clienthub.getjobber.com/client_hubs/2075b3ca-8735-499e-9a3f-e4c32f61a9b2/public/work_request/new',
+  id: '2075b3ca-8735-499e-9a3f-e4c32f61a9b2',
+  embedForm: 'https://clienthub.getjobber.com/client_hubs/2075b3ca-8735-499e-9a3f-e4c32f61a9b2/public/work_request/embedded_work_request_form',
+  embedJs: 'https://d3ey4dbjkt2f6s.cloudfront.net/assets/static_link/work_request_embed_snippet.js',
+  embedCss: 'https://d3ey4dbjkt2f6s.cloudfront.net/assets/external/work_request_embed.css',
+}
+
+export type NavLink = { label: string; to: string; note?: string; external?: boolean }
+export type NavItem = NavLink & { children?: (NavLink & { sub?: NavLink[] })[] }
+/** Menu after Nicholas's change request (2026-12-21). */
 export const NAV: NavItem[] = [
   {
-    label: 'Services', to: '/services', children: [
-      { label: 'Commercial', to: '/commercial' },
-      { label: 'Residential', to: '/residential' },
-      { label: 'Ice management', to: '/ice-management-services-in-brampton' },
-      { label: 'Snow relocation', to: '/snow-relocation-services-in-brampton' },
-    ],
-  },
-  { label: 'Service areas', to: '/service-areas' },
-  {
-    label: 'About', to: '/about-us', children: [
+    label: 'Company info', to: '/about-us', children: [
       { label: 'About us', to: '/about-us' },
-      { label: 'Equipment and products', to: '/products' },
-      { label: 'Questions', to: '/faq' },
+      { label: 'Equipment & products', to: '/products' },
+      { label: 'FAQ', to: '/faq', sub: [
+        { label: 'Service questions', to: '/faq#service' },
+        { label: 'Billing questions', to: '/faq#billing' },
+        { label: 'General questions', to: '/faq#general' },
+      ] },
     ],
   },
-  { label: 'Contact', to: '/contact-us' },
+  {
+    label: 'Services', to: '/services', children: [
+      { label: 'Residential', to: '/residential' },
+      { label: 'Commercial', to: '/commercial' },
+      { label: 'Ice management', to: '/ice-management-services-in-brampton' },
+      { label: 'Sidewalks & walkways', to: '/sidewalk-snow-clearing-services-in-brampton' },
+      { label: 'Snow relocation (on and off site)', to: '/snow-relocation-services-in-brampton' },
+    ],
+  },
+  {
+    label: 'Service areas', to: '/service-areas', children: [
+      { label: 'Brampton', to: '/service-areas/brampton' },
+      { label: 'Mississauga', to: '/service-areas/mississauga' },
+      { label: 'Caledon', to: '/service-areas/caledon' },
+      { label: 'Vaughan', to: '/service-areas/vaughan', note: 'Woodbridge and Kleinburg: coming 2027/2028 season' },
+      { label: 'Etobicoke', to: '/service-areas/etobicoke', note: 'Coming 2027/2028 season' },
+    ],
+  },
+  { label: 'Client hub', to: JOBBER.hub, external: true },
 ]
 
 /** Real Google reviews shown on nationalsnowremoval.ca (Trustindex widget), quoted as written. */
@@ -59,30 +87,41 @@ export const REVIEWS = [
   { name: 'Oscar samyr Mayo Aliaga', when: 'January 2026', text: 'Great service and very professional. Everything was done properly and on time.' },
 ]
 
-export const FAQ: { group: string; items: { q: string; a: string }[] }[] = [
+/** FAQ in Nicholas's three sections. Answers restate the live site; new ones only describe how the service works (no prices,
+ *  guarantees or certifications). Anchors: /faq#service, #billing, #general. */
+export const FAQ: { id: string; group: string; items: { q: string; a: string }[] }[] = [
   {
-    group: 'Billing',
+    id: 'service',
+    group: 'Service questions',
+    items: [
+      { q: 'What services do you offer?', a: 'Residential snow removal and salting, commercial snow plowing and ice management, sidewalk and walkway clearing, and snow relocation on site or hauled off site.' },
+      { q: 'Do I need to call when it snows?', a: 'No. On a seasonal contract we come back every time it snows, without a call from you.' },
+      { q: 'What if cars are parked in my driveway?', a: 'Crews clear around parked vehicles. Tight driveways with several cars get hand shovelling so the space around them is clear.' },
+      { q: 'Do you provide emergency snow removal?', a: "Yes. Call 1 (888) 707-8484 and we'll dispatch a crew." },
+      { q: 'Are there eco-friendly options for ice management?', a: 'Yes. You can upgrade to Meltco Premium, an eco-friendly de-icer that is safe for interlock, concrete and natural stone. The Equipment and products page has the details.' },
+      { q: 'Can you move or haul away large snow piles?', a: 'Yes. We relocate piles away from entrances and parking spaces, and when there is no room left on the property we load the snow and haul it off site.' },
+    ],
+  },
+  {
+    id: 'billing',
+    group: 'Billing questions',
     items: [
       { q: 'Do you offer payment plans?', a: 'Yes. You can spread the cost of a seasonal contract over monthly payments instead of paying it all at once. Call 1 (888) 707-8484 to set one up.' },
       { q: 'When is payment due?', a: 'Full payment is due November 1st, or you can split it into monthly instalments on a payment plan.' },
       { q: 'Do I still pay the full contract if it barely snows?', a: "Yes. A seasonal contract covers the whole winter regardless of snowfall. You're paying for a crew that is ready all season, not per snowfall, so when it does snow we're already mobilized." },
       { q: 'Are there extra charges for heavy snowfalls?', a: 'No. Your seasonal rate covers the whole winter, major storms included.' },
+      { q: 'Where can I see my invoices and payments?', a: 'In the client hub. Sign in with the email on your account to see quotes, invoices, requests and payments.' },
     ],
   },
   {
-    group: 'Services',
+    id: 'general',
+    group: 'General questions',
     items: [
-      { q: 'What services do you offer?', a: 'Commercial snow plowing and ice management, and residential snow removal and salting.' },
-      { q: 'Do you provide emergency snow removal?', a: "Yes. Call 1 (888) 707-8484 and we'll dispatch a crew." },
-      { q: 'Are there eco-friendly options for ice management?', a: 'Yes. You can upgrade to an eco-friendly de-icer that is safe for interlock, concrete and natural stone. The Equipment and products page has the details.' },
-    ],
-  },
-  {
-    group: 'General',
-    items: [
-      { q: 'What areas do you service?', a: 'Residential properties in Peel Region: Brampton, Mississauga and Caledon. Commercial and industrial locations anywhere in the GTA.' },
+      { q: 'What areas do you service?', a: 'Homes in Brampton, Mississauga and Caledon, and commercial properties across the GTA. Vaughan (Woodbridge and Kleinburg) and Etobicoke are coming for the 2027/2028 season.' },
       { q: "What's the quickest way to reach you for a quote?", a: 'Call 1 (888) 707-8484 or email info@nationalsnowremoval.ca.' },
-      { q: 'How do I request a quote online?', a: "Fill out the form on the Request a quote page and we'll get back to you. Quotes are processed within 3 days." },
+      { q: 'How do I request a quote online?', a: "Fill out the request form on the Request a quote page. Tell us as much as you can about the property and we'll send the quote to your email." },
+      { q: 'How long have you been in business?', a: 'We have been clearing snow in Peel Region and the GTA since 2010.' },
+      { q: 'How do existing clients reach their account?', a: 'Use Client hub in the menu. It opens our Jobber client hub, where you sign in with your email.' },
     ],
   },
 ]

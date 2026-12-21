@@ -35,14 +35,14 @@ export default function Planner() {
     service: service[0],
   })
   return (
-    <section id="plan" className="planner night" data-rv>
+    <section id="plan" className="planner" data-rv>
       <div className="wrap grid12 gap-y-10">
         <div className="col-span-12 lg:col-span-5">
           <Idx n="06">Free estimate</Idx>
           <h2 className="d2 mt-6">
             <L>What needs clearing?</L>
           </h2>
-          <p className="lede mt-6 text-white/80">
+          <p className="lede mt-6 text-mute">
             Give us a rough size and tell us how often you need a crew. We’ll confirm the scope and price for your
             property.
           </p>
@@ -100,7 +100,7 @@ export default function Planner() {
               ))}
             </select>
           </div>
-          <p className="mt-7 mb-5 text-white/85" aria-live="polite">
+          <p className="mt-7 mb-5 " aria-live="polite">
             {freq === 2 ? 'Seasonal service' : frequency[freq] + ' · subject to availability'} in {city}.{' '}
             {residential ? 'Driveway, walkways and steps' : 'Parking areas, entrances and walkways'}. Add any special
             instructions on the next screen.

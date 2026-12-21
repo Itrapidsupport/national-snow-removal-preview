@@ -2,6 +2,7 @@
 @import './v3.css';
 @import './interactive.css';
 @import './header.css';
+@import './light.css';
 
 /* Self-hosted, Latin-subset variable fonts. General Sans (Fontshare/ITF, free commercial) for display,
    Inter Tight (OFL) for text/UI. Fallback faces are metric-matched Arial (size-adjust + overrides) so the
@@ -15,16 +16,19 @@
 
 /* NSR v2 tokens: see ../art-direction.md. Asphalt / Snowbank / Salt / NSR blue (logo) / Beacon (truck strobes). */
 :root {
-  --n-asphalt: #1b2125;
-  --n-asphalt-2: #232b30;
-  --n-snow: #eef1f2;
+  /* Round 1 (2026-12-21): light palette built on the logo snowflake blue #1c74a4 (sampled from brand/logo.svg). */
+  --n-asphalt: #12293a;
+  --n-asphalt-2: #183548;
+  --n-snow: #f4f8fb;
   --n-white: #ffffff;
-  --n-salt: #c9d0d4;
-  --n-line: #d5dbde;
+  --n-salt: #b9cad6;
+  --n-line: #d6e3ec;
   --n-blue: #1c74a4;
-  --n-blue-ink: #145b82;
+  --n-blue-ink: #125579;
+  --n-sky: #e4f0f7;
+  --n-deep: #0e3a56;
   --n-beacon: #f0a020;
-  --n-mute: #56626a;
+  --n-mute: #4a6072;
   --n-ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -38,6 +42,8 @@
   --color-blue-ink: var(--n-blue-ink);
   --color-beacon: var(--n-beacon);
   --color-mute: var(--n-mute);
+  --color-sky: var(--n-sky);
+  --color-deep: var(--n-deep);
   --font-display: 'General Sans', 'General Sans Fallback', -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', sans-serif;
   --font-sans: 'Inter Tight', 'Inter Tight Fallback', -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', sans-serif;
 }
@@ -78,7 +84,7 @@
   .muted { color: var(--n-mute); }
   .night .muted { color: rgba(238, 241, 242, 0.72); }
 
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.6em; min-height: 52px; padding: 0 1.5rem; font-weight: 600; font-size: 1rem; letter-spacing: -0.005em; background: var(--n-blue); color: #fff; border-radius: 2px; transition: background-color .25s var(--n-ease); white-space: nowrap; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.6em; min-height: 52px; padding: 0 1.5rem; font-weight: 600; font-size: 1rem; letter-spacing: -0.005em; background: var(--n-blue); color: #fff; border-radius: 10px; transition: background-color .25s var(--n-ease); white-space: nowrap; }
   .btn:hover { background: var(--n-blue-ink); }
   .btn-light { background: var(--n-snow); color: var(--n-asphalt); }
   .btn-light:hover { background: #fff; }
@@ -89,13 +95,13 @@
 
   .rule { border: 0; border-top: 1px solid var(--n-line); margin: 0; }
   .night .rule { border-top-color: rgba(255, 255, 255, 0.16); }
-  .night { background: var(--n-asphalt); color: var(--n-snow); }
+  .night { background: var(--n-deep); color: #fff; }
 
   .skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--n-asphalt); color: #fff; padding: 10px 16px; }
   .skip:focus { top: 12px; }
 
   .field label { display: block; font-weight: 600; font-size: 0.9375rem; margin-bottom: 6px; }
-  .field input, .field select, .field textarea { width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid #9aa5ab; background: #fff; border-radius: 2px; font: inherit; color: inherit; }
+  .field input, .field select, .field textarea { width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid #8fa5b4; background: #fff; border-radius: 8px; font: inherit; color: inherit; }
   .field textarea { min-height: 130px; }
   .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--n-blue); outline-offset: 0; border-color: var(--n-blue); }
   .field [aria-invalid='true'] { border-color: #b3261e; }

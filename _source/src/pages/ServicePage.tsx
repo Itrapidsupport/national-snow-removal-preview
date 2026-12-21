@@ -27,7 +27,7 @@ export default function ServicePage({ route }: { route: ServiceRoute }) {
         kicker={<A to="/services" className="ul">Services</A>}>
         <div className="fade mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
           <A to={`/request-a-quote/?city=${city}&type=${svc.kind==='commercial'?'Commercial':svc.kind==='residential'?'Residential':''}#quote-form`} className="btn">Request a free quote</A>
-          <a href="tel:+18887078484" className="font-[600] tabular-nums text-white"><span className="ul ul-on">or call 1 (888) 707-8484</span></a>
+          <a href="tel:+18887078484" className="font-[600] tabular-nums text-blue-ink"><span className="ul ul-on">or call 1 (888) 707-8484</span></a>
         </div>
       </PageHero>
 
@@ -71,7 +71,7 @@ export default function ServicePage({ route }: { route: ServiceRoute }) {
 
       <section className="overflow-hidden pb-24 md:pb-32" aria-label="Photos from the route" data-rv><PhotoDrift /></section>
 
-      <section className="night" data-rv>
+      <section className="bg-sky" data-rv>
         <div className="wrap grid12 gap-y-10 py-20 md:py-28">
           <div className="col-span-12 lg:col-span-5">
             <h2 className="d3">{svc.name} in other cities</h2>
