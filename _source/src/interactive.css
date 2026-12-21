@@ -56,17 +56,12 @@
   border-radius: 0 2px 2px 0;
   padding-inline: 20px;
 }
-.locate p,
-.coverage .credits {
+.locate p {
   font-size: 0.81rem;
   line-height: 1.45;
   color: #c9d0d4;
   margin-top: 9px;
 }
-.coverage .credits {
-  margin-top: 18px;
-}
-.credits a,
 .map-key a {
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -761,4 +756,10 @@
   place-items: center;
   font: bold 1.6rem var(--font-sans);
   box-shadow: 0 1px 12px #13181b55;
+}
+
+/* Map credits live behind MapLibre's compact (i) button */
+.atlas-canvas .maplibregl-ctrl-attrib.maplibregl-compact {
+  background: rgba(255, 255, 255, 0.85);
+  margin: 0 6px 6px 0;
 }

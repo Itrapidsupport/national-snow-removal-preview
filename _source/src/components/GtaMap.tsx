@@ -324,13 +324,6 @@ export default function GtaMap({ mini, n = '01' }: { mini?: City; n?: string }) 
             )}
           </div>
         </div>
-        <p className="credits">
-          Map: <a href="https://openfreemap.org/">OpenFreeMap</a> ·{' '}
-          <a href="https://openmaptiles.org/">© OpenMapTiles</a> ·{' '}
-          <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> ·{' '}
-          <a href="https://www.geonames.org/">GeoNames</a> · <a href="https://open-meteo.com/">Open-Meteo</a>.
-          Boundaries and postal locations are approximate.
-        </p>
       </div>
     </section>
   )

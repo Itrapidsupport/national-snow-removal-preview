@@ -113,7 +113,11 @@ export default function Atlas({ view, mini, layer, wx, pick, hover, hot, fallbac
           zoom: 9,
           minZoom: 4,
           maxZoom: 15,
-          attributionControl: false,
+          attributionControl: {
+            compact: true,
+            customAttribution:
+              '<a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>',
+          },
           cooperativeGestures: true,
           dragRotate: false,
           touchPitch: false,
@@ -128,6 +132,11 @@ export default function Atlas({ view, mini, layer, wx, pick, hover, hot, fallbac
         })
         frame(m, data, latest.current.view, true)
         observer.observe(node)
+        // Credits stay behind the compact (i) button; MapLibre auto-expands it on wide screens, so fold it back.
+        const fold = () => node.querySelectorAll('.maplibregl-ctrl-attrib.maplibregl-compact-show').forEach((el) => el.classList.remove('maplibregl-compact-show'))
+        fold()
+        m.once('load', fold)
+        m.once('idle', fold)
         m.on('load', () => {
           if (dead) return
           const areas = data.features.filter(
