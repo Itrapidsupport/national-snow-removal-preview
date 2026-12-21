@@ -118,7 +118,7 @@ export default function GtaMap({ mini, n = '01' }: { mini?: City; n?: string }) 
                   maxLength={120}
                   minLength={3}
                   aria-label="Canadian postal code or address and city"
-                  placeholder="Postal code or address and city"
+                  placeholder="Enter your postal code"
                 />
                 <button className="btn" disabled={busy}>
                   Check
